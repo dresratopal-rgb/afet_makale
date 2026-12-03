@@ -1,6 +1,7 @@
-# Tablo 1. Başlık
+# İş-Zaman Çizelgesi
 
-<!-- Kaynak: -->
+<!-- "Projenin Başarısındaki Önemi (%)" sütununun toplamı 100 olmalı. Formdaki ay ızgarası 36 aya kadar. Kişiler: araştırmacı, danışman, bursiyer, yardımcı personel. -->
 
-| Sütun | Sütun |
-|---|---|
+| İP No | İş Paketi Adı | Başarıdaki Önemi (%) | Kim(ler) Tarafından | Aylar (ör. 1-6) |
+|---|---|---|---|---|
+| 1 |  |  |  |  |

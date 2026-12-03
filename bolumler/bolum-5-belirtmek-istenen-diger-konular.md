@@ -1,3 +1,4 @@
-# Sonuç ve Öneriler
+# 5. Belirtmek İstediğiniz Diğer Konular
 
-<!-- Taslak. Kurallar için AGENTS.md -->
+<!-- Kurallar: AGENTS.md. "ÖRNEK" notları yalnızca yönlendirmedir, metne alınmaz. -->
+<!-- Form: yalnızca değerlendirmeye katkı sağlayacak bilgi veya veri (grafik, tablo vb.). Gerekmiyorsa boş bırakılır. -->
