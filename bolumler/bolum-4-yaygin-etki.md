@@ -1,36 +1,53 @@
 # 4. Yaygın Etki
 
-<!-- Kurallar: AGENTS.md.
-TASLAK v1 (03.12.2026).
-Tablolar ayrı dosyalardadır; birleştirme aşamasında buraya yerleştirilecektir.
-Çıktı sayıları ve paydaş kurumlar yazar onayı gerektirir [YAZAR]. 12. Kalkınma Planı madde numaraları resmî metinden doğrulanmadan yazılmayacak [DOĞRULANACAK]. -->
+<!-- Kurallar: AGENTS.md. Form: 1001-BF-01 (28/01/2025): 4.1 Çıktılar, 4.2 Etkiler, 4.3 Yayılım ve Bilim İletişimi.
+TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Yazar kararı: PAKİ yok.
+On İkinci Kalkınma Planı madde numaraları resmî metinden (SBB, On-Ikinci-Kalkinma-Plani_2024-2028_11122023.pdf) 10.12.2026'da kontrol edildi.
+İSTİSNA: Kalkınma Planı dergi makalesi değildir; yazar onayıyla (10.12.2026) kullanıldı, kaynak-dogrulama.md'de İ-1 olarak kayıtlı. PEDI-TWIN v3'teki tırnaklı ifadeler ("afetlere dirençli sağlık sistemlerinin oluşturulması" vb.) Plan metninde bu biçimde geçmediği için kullanılmadı; yerine Planın gerçek ifadeleri alındı.
+[YAZAR] = kurum adları, iş birlikleri, sayılar. -->
 
-Proje başarıyla tamamlandığında, deprem sonrası çocuk acil servis kapasitesinin planlanmasına yönelik bilimsel bilgi, kullanılabilir bir karar destek aracı ve bu alanda yetişmiş araştırmacılar ortaya çıkacaktır. Çıktılar hem akademik topluluğa hem de hastane afet yönetiminden sorumlu karar vericilere ulaştırılacaktır.
+Proje başarıyla tamamlandığında; çocuk acil servisinin kitlesel yaralanma olaylarındaki kapasitesini sayılarla gösteren geçerlenmiş bir dijital ikiz, bu ikizden elde edilen kapasite-dayanıklılık haritası, kırılma noktalarını iyileştiren kaynak kullanım politikaları ve bu alanda yetişmiş araştırmacılar ortaya çıkacaktır.
 
-## 4.1 Projeden Elde Edilmesi Öngörülen Çıktılar
+## 4.1. Öngörülen Çıktılar
 
 Tablo: `tablolar/tablo-ongorulen-ciktilar.md`
 
-**Bilimsel/akademik çıktılar:** Hibrit simülasyon modelini ve geçerleme sonuçlarını sunan bir makale ile çok amaçlı optimizasyon ve senaryo analizi sonuçlarını sunan bir makalenin Q1/Q2 dergilerde yayımlanması hedeflenmektedir. Literatür taramasında deprem kaynaklı pediatrik kitlesel yaralanmada çocuk acil servis kapasitesini hibrit simülasyon ve çok amaçlı optimizasyonla birlikte ele alan bir çalışmaya rastlanmaması (bkz. Bölüm 1.1), bu çıktıların alana özgün katkı sağlayacağını göstermektedir. [YAZAR: makale ve bildiri sayısı]
+Projenin bilimsel çıktıları, sağlık dijital ikizi literatüründe sayıca az olan gerçek veriyle doğrulanmış bir uygulamayı [#67] ve çocuk acil servisine özgü KYO stres testi sonuçlarını ortaya koyacaktır. Uygulamaya dönük temel çıktılar ise kapasite-dayanıklılık haritası, kırılma noktalarını iyileştiren politikalar ve hastane afet planlamasına yönelik kullanım rehberidir. Bu çıktıları ilk olarak KTÜ Tıp Fakültesi Çocuk Acil Kliniği ve hastanenin afet yönetim birimi kullanacaktır. [YAZAR: varsa il sağlık müdürlüğü veya diğer kullanıcı kurumlar]
 
-**Ekonomik/ticari/sosyal çıktılar:** Projenin uygulamaya dönük temel çıktısı, karar vericilerin bir deprem senaryosu seçip çocuk acil servisi için önerilen kaynak tahsisini ve beklenen performansı görebileceği karar destek aracıdır. Bunun yanında kaynağı belgelenmiş bir model parametre veri tabanı ve hastane afet planlarına yönelik politika önerileri raporu hazırlanacaktır.
+## 4.2. Öngörülen Etkiler
 
-**Araştırmacı yetiştirme ve yeni projeler:** Projede görev alacak bursiyerler simülasyon, optimizasyon ve afet sağlığı alanlarının kesişiminde yetişecektir. [YAZAR: tez sayısı ve düzeyi] Proje sonunda modelin çok hastaneli bir ağa ya da başka afet türlerine genişletilmesi için yeni proje önerileri hazırlanacaktır.
+**Öngörülen Uygulama Alanları.** Çıktıların doğrudan uygulama alanı, çocuk acil servislerinin KYO hazırlığı ve hastane afet planlamasıdır. Dijital ikiz ve stres testi sonuçları sayesinde ek personel çağırma eşikleri, ek alan açma ve ters triyaj kararları ile resüsitasyon yatağı, ameliyathane ve çocuk yoğun bakımı gibi kritik kaynakların planlaması kanıta dayalı olarak yapılabilecektir. Tatbikat senaryo seti ve senaryo analiz arayüzü, hastane içi masa başı tatbikatlarda ve simülasyon merkezlerindeki eğitimlerde de kullanılabilecektir. Yöntem, olağan dönem verisiyle kurulan ve stres testine tabi tutulan bir ikize dayandığından, aynı veri türlerine sahip diğer çocuk acil servislerine de uyarlanabilir. Olası son kullanıcılar; hastane yöneticileri ve afet yönetim birimleri, çocuk acil ve acil tıp ekipleri, il sağlık müdürlükleri ve sağlıkta afet planlamasından sorumlu kamu kurumlarıdır. Son kullanıcılarla ilişki, proje süresince İP4'te kritik eşiklerin klinik ekiple birlikte belirlenmesi ve İP6'daki masa başı tatbikatlar aracılığıyla kurulacaktır. [YAZAR: iş birliği yazısı alınacak kurumlar]
 
-## 4.2 Proje Çıktılarının Paylaşımı ve Yayılımı
+**Sosyo-ekonomik/Kültürel Katkı.**
+- *Doğal afet yönetimi ve sivil güvenlik:* Proje, deprem, patlama ve KBRN olayı gibi farklı KYO türlerinde çocuk acil servisinin hangi yük düzeyinde ve hangi kaynaktan başlayarak işlevini yitirdiğini göstererek hastane afet planlarına somut bir dayanak sağlayacaktır.
+- *Dezavantajlı grupların korunması ve yaşam kalitesi:* Çocuklar, yetişkinler için geliştirilen triyaj ve kapasite yaklaşımlarının her zaman uygun olmadığı bir gruptur [#16, #17, #20]. Proje, kritik durumdaki çocukların müdahaleye erişim süresini kısaltan politikaları belirleyerek bu grubun afetlerde sağlık hizmetine erişimini güçlendirecektir.
+- *Kaynak verimliliği:* Proje, KYO sırasında kıt personel, yatak ve alanın daha verimli kullanılmasına ve kapasite yatırımlarının kırılma noktalarına göre önceliklendirilmesine katkı sağlayacaktır.
+- *Eğitim kalitesi:* Tatbikat senaryo seti ve senaryo analiz arayüzü, sağlık personelinin KYO yönetimi eğitiminde kullanılabilecektir.
 
-Tablo: `tablolar/tablo-paylasim-yayilim.md`
+**On İkinci Kalkınma Planı (2024–2028) ile ilişki.** Plan; "nitelikli insan, güçlü aile, sağlıklı toplum", "afetlere dirençli yaşam alanları, sürdürülebilir çevre" ve "yeşil ve dijital dönüşümle rekabetçi üretim" eksenlerini temel almaktadır (Plan, 7. paragraf) [#KP]. Proje bu üç eksenin kesişiminde yer almaktadır. Proje; çocuk sağlığını korumayı (sağlıklı toplum), sağlık hizmetinin afetlerde kesintisiz sürmesini (afetlere dirençlilik) ve bunu hastane verisiyle güncellenen bir dijital ikizle gerçekleştirmeyi (dijital dönüşüm) hedeflemektedir. Planın sağlık alanındaki temel amacı, "veriye dayalı süreçlerle desteklenen, hazırlık ve uyum kapasitesi yüksek" bir sağlık hizmeti sunumudur (madde 705). Projenin dijital ikizi ve stres testi doğrudan bu hazırlık kapasitesini ölçmeye ve artırmaya yöneliktir. Projenin katkıları ayrıca Planın aşağıdaki politika ve tedbirleriyle de ilişkilidir:
+- **708. madde:** Ani sağlık şoklarına, afet ve acil durumlara hazırlık ve müdahale kapasitesinin güçlendirilmesi. Proje, çocuk acil servisinin bu kapasitesini ölçmekte ve kapasiteyi artıran politikaları sınamaktadır.
+- **708.4. tedbir:** Olağanüstü durumlarda sağlık hizmet sunucularının rol ve sorumluluklarını içeren yol haritalarının belirlenmesi ve malzeme ile personel akışının etkin planlanması. Proje, KYO sırasında personel ve kaynak akışını optimize eden politikalar üretmektedir.
+- **711.6. tedbir:** Olası afet durumlarında kesintisiz sağlık hizmeti sunumu için sağlık tesislerinin afetlere dayanıklılığının artırılması.
+- **715. ve 715.1:** Dijital sağlık çözümlerinin sağlık sistemiyle bütünleşmesi ve hastanelerin dijitalleşme altyapısının desteklenmesi. Proje, hastane verisiyle güncellenebilen bir dijital ikiz geliştirmektedir.
+- **716.3. tedbir:** Sağlık verilerinin anonimleştirilerek Ar-Ge amaçlı ikincil kullanımı. Proje, kimliksizleştirilmiş HBYS verisini araştırma amacıyla kullanmaktadır.
+- **832.4. tedbir:** Sağlık başta olmak üzere kamu hizmeti yapılarının afet ve olağanüstü durumlara hazırlığının güçlendirilmesi.
 
-Paylaşım, projenin başından itibaren paydaşlarla birlikte yürütülecektir. Proje başında veri sağlayan hastane ve çocuk acil servis ekipleriyle bir başlangıç toplantısı yapılacak; model geçerleme aşamasında uzman çalıştayı düzenlenecek; proje sonunda hastane afet yöneticilerine karar destek aracının kullanımına yönelik eğitim verilecek ve sonuçlar ilgili kamu kurumlarının katılacağı bir çalıştayda paylaşılacaktır. Sonuçlar kongrelerde sunulacak, proje web sayfasında duyurulacak; model kodu ve kimliksizleştirilmiş parametre tablosu etik izinlerin elverdiği ölçüde açık erişimle paylaşılacaktır. [YAZAR: katılımı planlanan kurumlar ve varsa iş birliği yazıları]
+## 4.3. Proje Sonuçlarının Yayılımı ve Bilim İletişimi Kapsamında Gerçekleştirilecek Faaliyet Planı
 
-## 4.3 Projeden Oluşması Öngörülen Etkiler
+**Hedef Kitle.** Projenin hedef kitlesi üç gruptan oluşmaktadır: (i) afet tıbbı, çocuk acil ve sağlık sistemleri mühendisliği alanlarında çalışan akademisyenler ve araştırmacılar; (ii) çocuk acil ve acil tıp ekipleri, hastane yöneticileri ve afet yönetim birimlerinden oluşan uygulayıcılar; (iii) sağlıkta afet planlamasından sorumlu kamu kurumları ve il sağlık müdürlüklerinden oluşan politika yapıcılar. Akademik kitleye yayınlar ve kongreler, uygulayıcılara tatbikatlar, çalıştay ve rehber, politika yapıcılara ise kısa bir politika notu ve sonuç toplantısı aracılığıyla ulaşılacaktır.
 
-Tablo: `tablolar/tablo-ongorulen-etkiler.md`
+**Hedefler ve Beklenen Kazanımlar.** Yayılım faaliyetlerinin amacı, çocuk acil servisinin KYO'daki kapasitesinin yatak sayısından ibaret olmadığı ve olağan dönem verisiyle kurulan bir dijital ikizle önceden ölçülebileceği konusunda farkındalık oluşturmaktır. Bu faaliyetler sonucunda hastane afet planlarında pediatrik kırılma noktalarının dikkate alınması, klinik ekiplerin KYO'da kaynak kararlarını veriye dayanarak verebilmesi ve yöntemin diğer merkezlere aktarılabilmesi için gerekli bilginin paylaşılması beklenmektedir.
 
-**Toplumsal etki:** Depremlerde çocuklar yaralı popülasyonun önemli bir bölümünü oluşturmakta [#2] ve başvurular ilk 72 saatte yoğunlaşmaktadır [#3, #13]. Proje, bu dönemde kritik çocuk hastaların tedaviye erişimini hızlandıracak kaynak tahsis politikalarını ortaya koyarak hastane afet planlarının çocuklara özgü gereksinimleri içermesine katkı sağlayacaktır. Etkinin ölçümü, karar destek aracını kullanan veya politika önerilerini planına alan hastane sayısıyla yapılacaktır. [YAZAR: hedef sayı]
+**Kullanılacak Araçlar.**
+- Q1/Q2 dergilerde makaleler ve ulusal/uluslararası kongre bildirileri (akademik kitle).
+- KTÜ Simülasyon Merkezi'nde masa başı tatbikatlar ve proje sonunda uygulayıcılara yönelik çalıştay (uygulayıcılar; etkileşimli öğrenme için seçilmiştir).
+- Kullanım rehberi ve tatbikat senaryo setinin kurumlarla paylaşılması (uygulayıcılar).
+- İki sayfalık politika notu ve sonuç toplantısı (politika yapıcılar).
+- Proje web sayfası, infografikler ve kısa tanıtım videosu (geniş kitle).
+- Model kodu ve kimliksizleştirilmiş, toplulaştırılmış parametre tablosu, etik izinlerin elverdiği ölçüde açık erişimle (araştırmacılar).
 
-**Ekonomik etki:** Afet anında personel, yatak, diyaliz ve ameliyathane gibi kıt kaynakların daha verimli dağıtılması ve kapasite yatırımlarının kanıta dayalı planlanması beklenmektedir. Ekonomik etki, senaryolarda optimize edilmiş tahsisin temel duruma göre ek kaynak maliyeti farkıyla ölçülecektir.
-
-**Ulusal güvenlik etkisi:** Deprem sonrası sağlık hizmetlerinin sürekliliğine ve kırılgan bir grup olan çocukların korunmasına katkı yoluyla afetlere karşı toplumsal dayanıklılık güçlendirilecektir.
-
-**12. Kalkınma Planı ile ilişki:** Etkiler, Proje Başvuru Sistemi'nde seçilecek 12. Kalkınma Planı hedef ve politikalarıyla ilişkilendirilecektir. [DOĞRULANACAK: Planın afet yönetimi ve sağlık sistemine ilişkin ilgili madde numaraları resmî metinden (Resmî Gazete, 01.11.2023) kontrol edilerek yazılmalı.]
+**Zamanlama.**
+- *0–12 ay:* Proje web sayfasının açılması; başlangıç toplantısı ve klinik ekiple bilgilendirme.
+- *12–24 ay:* Ulusal kongre bildirileri; ilk makalenin (dijital ikiz ve geçerleme) hazırlanması.
+- *24–36 ay:* Uluslararası bildiriler ve ikinci makale; masa başı tatbikatlar (İP6); uygulayıcı çalıştayı; rehber ve politika notunun yayımlanması.
+- *Proje sonrası:* Rehberin ve dijital ikiz yaklaşımının diğer merkezlerle paylaşılması; yeni proje başvurusu.

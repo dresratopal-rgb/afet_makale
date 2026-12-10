@@ -1,110 +1,155 @@
 # 2. Yöntem
 
-<!-- Kurallar: AGENTS.md.
-TASLAK v1 (03.12.2026).
-Atıf gösterimi: [#N] = literatur-taramasi/index.md içindeki N numaralı kayıt (DOI doğrulandı, SJR çeyrekliği DOĞRULANACAK).
-[KAYNAK GEREKLİ: ...] = yöntem genel bilgi olarak yazıldı ama taramada Q1/Q2 kaynağı henüz yok; kaynak bulunmadan başvuruya girmez.
-[YAZAR] = yazarın karar vermesi/doldurması gereken yer.
-Önerilen yöntem seçimleri (DES+ABS, NSGA-II vb.) taslak önerilerdir; yazar onayı gerekir. -->
+<!-- Kurallar: AGENTS.md. Form: 1001-BF-01 (28/01/2025).
+TASLAK v3 (10.12.2026): yazarın 2. tur düzeltmeleri (akıcı dil; veri dönemi son üç tam yıl; hipotezler H1–H4; karar destek çerçevesi ikincil).
+Atıf: [#N] = literatur-taramasi/index.md (#1–#60), dijital-ikiz.md (#61–#90), parametrelendirme-ve-stres-testi.md (#91–#106), veri-donemi.md (#107–#112); DOI doğrulandı, SJR DOĞRULANACAK.
+[KAYNAK GEREKLİ: ...] = genel yöntem bilgisi; taramada Q1/Q2 kaynağı henüz yok, kaynak bulunmadan başvuruya girmez.
+[YAZAR] = yazarın kararı. Yazar kararları: AnyLogic yok (ekibin kendi modeli), PAKİ yok, Delphi yok.
+Sayısal eşikler (MAPE ≤ %15, ≥30 tekrar, ±%20 duyarlılık, ≥%20/%15 iyileşme) yazarın v3 taslağından alınmıştır. -->
 
-## 2.1 Araştırma Tasarımı
+## 2.1. Araştırma Tasarımı
 
-Proje, nicel ve model temelli bir araştırma tasarımına sahiptir. Deprem kaynaklı pediatrik kitlesel yaralanma sürecinde çocuk acil servisinin işleyişi bir hibrit simülasyon modeliyle temsil edilecek; bu model, kaynak tahsisi kararlarını değerlendiren çok amaçlı bir optimizasyon çerçevesine bağlanacaktır. Bu yaklaşım, acil serviste simülasyon ile optimizasyonun birlikte kullanıldığı çalışmalarla [#36, #47] ve kitlesel yaralanmada simülasyon tabanlı politika değerlendirmesiyle [#38, #53] uyumludur.
+Proje, model temelli ve nicel bir araştırma olarak tasarlanmıştır. Pilot alan olarak KTÜ Tıp Fakültesi Çocuk Acil Kliniği seçilmiştir. Kliniğin hasta akışı, mekânı ve kaynakları hibrit bir simülasyon modeliyle temsil edilecek; bu model gerçek klinik veriyle beslenip doğrulanarak kliniğin **dijital ikizine** dönüştürülecektir. Dijital ikiz, deprem, patlama ve KBRN olayı gibi kitlesel yaralanma olayı (KYO) senaryolarının gerçek hastalar ve personel riske atılmadan sınanabildiği sanal bir deney ortamı olarak kullanılacaktır.
 
-Araştırma dört aşamada yürütülecek ve her aşama bir iş paketine (İP) karşılık gelecektir:
+Tasarımda "dijital ikiz" ile "simülasyon modeli" arasındaki ayrım açıkça tanımlanacaktır [#62]. Projenin dijital ikizi; kliniğin gerçek mekân ve kaynak yapısını temsil eden, HBYS verisiyle dönemsel olarak güncellenebilen ve güncel klinik durumdan başlayarak "ne olur?" senaryolarını çalıştırabilen bir model olacaktır. Bu yapı, acil servisler için önerilen dijital ikiz mimarilerindeki "dijital gölge" ve "senkronize ikiz" kullanım biçimleriyle uyumludur [#74]. Projede klinik sistemlere gerçek zamanlı ve otomatik bir veri bağlantısı hedeflenmemektedir; ikiz, kimliksizleştirilmiş verinin dönemsel aktarımıyla güncellenecektir. [YAZAR: güncelleme sıklığı ve HBYS'den veri aktarım yolu]
 
-1. **Veri toplama ve model girdilerinin oluşturulması (İP1)**
-2. **Hibrit simülasyon modelinin kurulması, doğrulanması ve geçerlenmesi (İP2)**
-3. **Çok amaçlı simülasyon-optimizasyon modelinin geliştirilmesi (İP3)**
-4. **Senaryo analizi ve karar destek aracının geliştirilmesi (İP4)**
+Araştırma, birbirini izleyen altı iş paketinde (İP) yürütülecektir (Şekil 2.1):
 
-Modelin çalışma ufku, pediatrik başvuruların yoğunlaştığı ilk 72 saat olarak belirlenecektir [#3, #13]. [YAZAR: Ufkun ilk 7 güne veya ilk aya uzatılıp uzatılmayacağı; çalışma tek bir çocuk acil servisi mi yoksa birden çok hastaneli bir ağ mı olacak?]
+1. **İP1 – Olağan dönem verisinin toplanması ve model parametrelerinin belirlenmesi**
+2. **İP2 – Çocuk acil servisinin dijital ikizinin geliştirilmesi**
+3. **İP3 – Dijital ikizin doğrulanması, kalibrasyonu ve geçerlenmesi**
+4. **İP4 – KYO senaryolarında stres testi ve kırılma noktalarının belirlenmesi**
+5. **İP5 – Kırılma noktalarını iyileştiren politikaların çok amaçlı optimizasyonla belirlenmesi**
+6. **İP6 – Politikaların masa başı tatbikatla klinik değerlendirmesi**
 
-## 2.2 Veri Kaynakları ve Model Girdileri (İP1)
+**Şekil 2.1. Yöntem akış şeması**
 
-Model girdileri üç kaynaktan elde edilecektir:
+```
+ İP1 Olağan dönem       ──► İP2 Dijital ikiz ──► İP3 Doğrulama ve  ──► İP4 Stres testi       ──► İP5 Çok amaçlı     ──► İP6 Masa başı
+ parametreleri              (DES + ABS,           geçerleme              (deprem, patlama,         optimizasyon           tatbikat
+ (HBYS, zaman-hareket,      mekân modeli)         (MAPE ≤ %15)           KBRN; kırılma             (NSGA-II, Pareto       (klinik ekip
+ kamera)                                                                  noktaları)                cephesi)               değerlendirmesi)
+        ▲                                                                                                                      │
+        └───────────────────────────── dönemsel veri güncellemesi ◄─────────────────────────────────────────────────────────────┘
+```
+<!-- Şekil başvuru öncesinde grafik olarak yeniden çizilecek (sekiller/). -->
 
-1. **Hastane kayıtları:** 6 Şubat 2023 depremleri sonrasında çocuk acil servisine başvuran hastaların geriye dönük, kimliksizleştirilmiş kayıtları. Başvuru zamanı, triyaj kategorisi, yaralanma türü, uygulanan girişimler (ör. cerrahi, diyaliz), yatış yeri ve süresi, taburculuk veya sevk bilgileri derlenecektir. [YAZAR: hastane(ler), kayıt sayısı, veri erişim izni ve etik kurul durumu]
-2. **Literatür:** Hastane verisinin bulunmadığı veya yetersiz kaldığı parametreler, depremde pediatrik yaralanmalara ilişkin klinik çalışmalardan alınacaktır. Bunlar arasında başvuruların zamana göre dağılımı [#3, #12, #13], yaralanma tipi ve yaş dağılımları [#2, #7, #8], ezilme sendromu ve böbrek replasman tedavisi gereksinimi [#4, #6], yatış ve cerrahi oranları [#1, #3, #8] yer almaktadır.
-3. **Uzman görüşü:** Kayıtlarda bulunmayan süreç süreleri (ör. triyaj ve resüsitasyon süreleri) ile kapasite artırma uygulamaları, çocuk acil tıp, çocuk cerrahisi ve çocuk yoğun bakım uzmanlarıyla yapılacak yapılandırılmış görüşmelerle belirlenecektir. [YAZAR: görüşme yöntemi (ör. Delphi) ve uzman sayısı] [KAYNAK GEREKLİ: seçilen uzman görüşü yöntemi için]
+## 2.2. Parametrelendirme: Olağan Dönem Verisiyle Temel Kapasite Profili (İP1)
 
-Süre ve geliş verilerine olasılık dağılımları uydurulacak, uyum iyiliği testleriyle (ör. Kolmogorov-Smirnov, ki-kare) sınanacaktır [KAYNAK GEREKLİ]. Her model parametresi için değer, dağılım ve kaynak bilgisini içeren bir parametre tablosu hazırlanacaktır. Bu tablo İP1'in ara çıktısıdır.
+Dijital ikizin parametreleri, çocuk acil servisinin **olağan dönemdeki** işleyişinden elde edilecektir. Bu yaklaşımın dayanağı, bir acil servisin ani yük karşısındaki davranışının olağan dönemdeki kapasite sınırları, kaynak kullanım örüntüleri ve hasta yükü tarafından belirlenmesidir. Olağan dönem verisiyle kalibre edilip geçerlenen bir modelde yük kontrollü biçimde artırıldığında, sistemin hangi yük düzeyinde ve hangi kaynaktan başlayarak işlevini yitirdiği gözlenebilir. Gerçek bir hastanenin personel, kaynak ve mekân yapısını temsil eden bütüncül hastane simülasyonlarının farklı KYO türlerini karşılama kapasitesini incelemek için kullanılması [#101] ve hastanelerin ani yük kapasitesini bileşen düzeyinde sayısal olarak belirleyen simülasyon yöntemleri [#102] bu yaklaşımı desteklemektedir.
 
-## 2.3 Hibrit Simülasyon Modeli (İP2)
+Çalışma için KTÜ Klinik Araştırmalar Etik Kurulu'ndan onay alınacak ve tüm veriler kimliksizleştirilerek işlenecektir. [YAZAR: etik kurul başvuru durumu] Parametrelendirme, birbirini tamamlayan üç veri kaynağının birlikte kullanıldığı bir veri üçlemesi tasarımıyla yapılacaktır:
 
-Sağlıkta simülasyon çalışmalarının önemli bir kısmı hibrit modeller kullanmaktadır [#30]. Bu projede önerilen modelin iki temel bileşeni olacaktır:
-
-**Kesikli olay simülasyonu (DES) bileşeni.** Hasta akışı ve kaynak kuyrukları DES ile modellenecektir. DES, pediatrik acil servislerde hasta akışını modellemek için yaygın olarak kullanılmaktadır [#31, #34, #35] ve depremden sonra acil servis dayanıklılığını değerlendirmek için de uygulanmıştır [#37]. Modelde hastalar şu adımlardan geçecektir: geliş, triyaj, resüsitasyon veya muayene, görüntüleme ve tetkik, cerrahi veya diyaliz gibi ileri girişimler, yatış (servis veya çocuk yoğun bakım), taburculuk veya sevk. Gelişler, deprem anından itibaren zamana göre değişen oranlı bir süreçle (homojen olmayan Poisson süreci) üretilecektir [KAYNAK GEREKLİ].
-
-**Ajan tabanlı simülasyon (ABS) bileşeni.** Hastalar ve sağlık personeli, kendi özellikleri ve karar kuralları olan ajanlar olarak tanımlanacaktır. Hasta ajanları yaş grubu, yaralanma türü ve klinik ağırlık bakımından farklılaşacaktır [#7, #8]. Triyaj ajanı, pediatrik kitlesel yaralanma triyaj sistemlerinin doğruluk ve aşırı/eksik triyaj oranlarına göre davranacaktır [#20, #28, #29]. Personelin davranışını ABS ile, hasta akışını DES ile modelleyen yaklaşımlar hastane kapasitesi [#45] ve acil servis kaynak çizelgelemesi [#44] için kullanılmıştır.
-
-[YAZAR: Hastanenin depremden sonra zarar görmüş hizmet kapasitesinin zamanla toparlanmasını modellemek için sistem dinamiği (SD) bileşeni eklenecek mi? Bu yaklaşım hastanelerin depreme dayanıklılığı için önerilmiştir [#46], DES ile birleştirilmesine ilişkin kavramsal çerçeve de mevcuttur [#43].]
-
-Model kaynakları şunları kapsayacaktır: triyaj alanı, resüsitasyon yatakları, muayene alanları, çocuk acil hekimi ve hemşiresi, cerrah ve ameliyathane, diyaliz olanağı, çocuk yoğun bakım ve servis yatakları. Bu kaynaklar, depremden sonra pediatrik bakımda darboğaz olarak bildirilen kaynaklara göre seçilmiştir [#4, #6, #11]. Uygulama yazılımı: [YAZAR: ör. birden çok simülasyon yöntemini destekleyen ticari bir yazılım veya açık kaynak bir kütüphane; lisans durumu Araştırma Olanakları tablosuna yazılmalı]
-
-## 2.4 Model Doğrulama ve Geçerleme (İP2)
-
-**Doğrulama (verification):** Modelin kavramsal tasarıma uygun kodlandığı adım adım izleme, uç değer testleri ve basit durumlarda analitik sonuçlarla karşılaştırma yoluyla sınanacaktır [KAYNAK GEREKLİ].
-
-**Geçerleme (validation):** Modelin ürettiği temel performans göstergeleri (ör. saatlik başvuru sayısı, bekleme süresi, yatış oranı) hastane kayıtlarındaki gözlenen değerlerle karşılaştırılacaktır. Acil servis simülasyonlarının gerçek verilerle geçerlenmesine ilişkin yaklaşımlar örnek alınacaktır [#32]. Veri kıtlığında ajan tabanlı modellerin kalibrasyonu için önerilen simülasyon ve optimizasyon tabanlı yöntemler değerlendirilecektir [#50: DOĞRULANACAK, yalnızca başlığı okundu]. Uzmanlar modelin davranışını yüz geçerliliği açısından da değerlendirecektir.
-
-Model sonlanan bir simülasyon (ilk 72 saat) olarak çalıştırılacak, tekrar sayısı performans göstergelerinin güven aralığı yarı genişliğine göre belirlenecektir [KAYNAK GEREKLİ]. [YAZAR: geçerleme için kabul ölçütü, ör. gözlenen ve modellenen değerler arasındaki en büyük sapma]
-
-## 2.5 Çok Amaçlı Optimizasyon (İP3)
-
-**Karar değişkenleri:** İlk 72 saatte zaman dilimlerine göre (ör. vardiya bazında) çocuk acil hekimi ve hemşiresi sayıları, resüsitasyon ve gözlem yatağı sayıları, ameliyathane ve diyaliz kapasitesinin pediatrik hastalara ayrılan payı, ters triyajın ve hastaneler arası sevkin hangi doluluk eşiğinde başlatılacağı.
-
-**Amaç fonksiyonları (taslak):**
-- **f1:** Kırmızı triyaj kategorisindeki çocukların tedaviye erişim süresinin en aza indirilmesi. Kitlesel yaralanmada triyaj performansı ve kaynak kapasitesi ile kritik hastaların mortalitesi arasındaki ilişki simülasyonla incelenmiştir [#38].
-- **f2:** Tüm çocuk hastaların ortalama bekleme veya acil serviste kalış süresinin en aza indirilmesi [#47].
-- **f3:** Ek kaynak maliyetinin (ek personel, ek yatak, sevk) en aza indirilmesi [#47].
-
-[YAZAR: Amaçların sayısı ve tanımı; ör. f1 yerine "önlenebilir ölüm sayısı" gibi bir klinik sonuç kullanılabilir mi?]
-
-**Kısıtlar:** Toplam personel ve yatak üst sınırları, bütçe, klinik olarak zorunlu en düşük personel düzeyleri ve pediatrik kitlesel kritik bakım önerilerinde tanımlanan kapasite artırma sınırları [#16, #17].
-
-**Çözüm yöntemi:** Amaç fonksiyonlarının değeri ancak simülasyonla hesaplanabildiğinden, simülasyon tabanlı optimizasyon kullanılacaktır. Acil serviste çok amaçlı simülasyon-optimizasyon uygulamaları [#47, #48: DOĞRULANACAK, yalnızca başlığı okundu] ve afette tıbbi kaynakların çok amaçlı tahsisi [#60] örnek alınacaktır. Arama için çok amaçlı evrimsel bir algoritma (ör. NSGA-II) önerilmektedir [KAYNAK GEREKLİ]. Simülasyonun hesaplama yükünü azaltmak için metamodel (vekil model) kullanımı değerlendirilecektir [#49: DOĞRULANACAK, yalnızca başlığı okundu]. Sonuç olarak karar vericilere Pareto-optimal çözümler kümesi sunulacak; bu kümeden çözüm seçimi için [YAZAR: ör. çok ölçütlü karar verme yöntemi veya paydaş tercihleri] kullanılacaktır.
-
-## 2.6 Senaryo Analizi ve Karar Desteği (İP4)
-
-Optimize edilen tahsis politikaları farklı deprem senaryolarında sınanacaktır. Senaryolar aşağıdaki faktörlerin düzeylerinin birleşimiyle oluşturulacaktır:
-- Pediatrik yaralı sayısı (düşük, orta, yüksek) [YAZAR: düzeylerin hangi veriye dayanacağı]
-- Başvuruların zamana göre dağılımı [#3, #13]
-- Hastanenin fiziksel hasarı ve hizmet kaybı [#42, #46]
-- Bölge dışı hastanelere sevk olanağı [#5, #42, #54]
-
-Değerlendirilecek politikalar arasında ters triyaj ve hızlı taburculuk [#18, #23], hastaneler arası sevk ve kaynak paylaşımı [#42, #54] ile geçici kapasite artırımı [#16] yer alacaktır. Faktörlerin ve politikaların etkileri deney tasarımı yaklaşımıyla incelenecektir [#35]. Sonuçlar, karar vericilerin senaryo seçip önerilen tahsisi görebileceği bir karar destek aracına aktarılacaktır. [YAZAR: aracın biçimi (ör. web arayüzü, gösterge paneli) ve hedef kullanıcılar]
-
-## 2.7 Değişkenler
-
-| Tür | Değişken | Açıklama |
+| Veri kaynağı | Ölçtüğü boyut | Elde edilecek parametreler |
 |---|---|---|
-| Bağımsız (karar) | Personel sayıları, yatak sayıları, ameliyathane ve diyaliz payı, ters triyaj ve sevk eşikleri | Optimizasyonla belirlenir (İP3) |
-| Bağımsız (senaryo) | Yaralı sayısı, geliş profili, hastane hasarı, sevk olanağı | Senaryo analizinde değiştirilir (İP4) |
-| Bağımsız (model) | Triyaj doğruluğu (aşırı/eksik triyaj oranı) | Duyarlılık analiziyle incelenir |
-| Bağımlı | Kritik hastaların tedaviye erişim süresi | f1 |
-| Bağımlı | Ortalama bekleme ve kalış süresi | f2 |
-| Bağımlı | Ek kaynak maliyeti | f3 |
-| Bağımlı | Kaynak doluluk oranları, sevk edilen ve tedavi edilemeden bekleyen hasta sayısı | Darboğaz analizi (AS1) |
+| **HBYS kayıtları** (pandemi sonrası son üç tam yıl [YAZAR: yıllar ve yaklaşık başvuru sayısı]) | Talep ve hasta akışı | Saatlik ve günlük geliş oranları ile mevsimsellik; yaş grubu (bebek, çocuk, ergen), triyaj kategorisi ve tanı grubu dağılımı; tetkik, konsültasyon ve yatış olasılıkları; acil serviste kalış süresi; servise, çocuk yoğun bakıma ve ameliyathaneye geçiş oranları |
+| **Zaman-hareket analizi** (doğrudan gözlem) | Süreç süreleri ve personel iş yükü | Triyaj, resüsitasyon, muayene ve işlem süreleri; hekim ve hemşirelerin zamanlarını etkinliklere göre dağılımı ve iş kesintileri; hasta, refakatçi ve personelin alan içindeki hareketleri |
+| **Kamera tabanlı yoğunluk ölçümü** (kimliksizleştirilmiş görüntü) | Mekân kullanımı ve kalabalık | Bekleme ve tedavi alanlarında saatlik kişi sayısı ve yoğunluk; refakatçi sayısı; alan doluluğu |
 
-## 2.8 İstatistiksel Yöntemler
+**Veri döneminin seçimi.** HBYS kayıtları için pandemi sonrası son üç tam yıl kullanılacaktır. Bu seçimin üç gerekçesi vardır. Birincisi, COVID-19 pandemisi döneminde çocuk acil servislerine başvurular belirgin biçimde azalmış [#107, #108], hasta karışımı ve aciliyet düzeyi değişmiş [#108] ve solunum yolu hastalıklarının mevsimsel örüntüsü bozulmuştur [#109]. Kısıtlamaların kaldırılmasının ardından da 2022 yılının ortasına kadar olağan dışı solunum yolu enfeksiyonu artışları gözlenmiştir [#110]. Bu nedenle 2020–2022 dönemini içeren bir veri serisi, kliniğin olağan dönem profilini yansıtmayacaktır. İkincisi, çocuk acil başvurularındaki mevsimsellik, her mevsimin birden fazla kez gözlenmesini gerektirmektedir. Üçüncüsü, geçerlemenin kalibrasyonda kullanılmayan bağımsız bir veriyle yapılabilmesi için ayrı bir dönem ayrılması gerekmektedir. Buna göre ilk iki yılın verisi parametre kestirimi ve kalibrasyon için, son yılın verisi ise yalnızca geçerleme için kullanılacaktır. Türkiye'deki bir çocuk acil servisinde yürütülen bir çalışmada da modellerin pandemi gibi olayların yol açtığı veri kaymasına karşı dönemsel olarak güncellenmesi önerilmiştir [#111]; bu öneri dijital ikizin dönemsel güncelleme ilkesiyle örtüşmektedir.
 
-- Girdi verileri için tanımlayıcı istatistikler, dağılım uydurma ve uyum iyiliği testleri (İP1).
-- Simülasyon çıktıları için tekrarlar üzerinden ortalama ve güven aralıkları (İP2–İP4).
-- Geçerlemede model çıktıları ile gözlenen değerlerin karşılaştırılması (ör. ortalama farkı için güven aralığı) (İP2).
-- Politikaların karşılaştırılmasında ortak rastgele sayılar kullanılarak eşleştirilmiş karşılaştırmalar veya varyans analizi (İP4) [KAYNAK GEREKLİ].
-- Pareto çözüm kümelerinin kalitesi için çok amaçlı başarım göstergeleri (ör. hipervolüm) (İP3) [KAYNAK GEREKLİ].
-- Hipotezlerin sınanması: H1 için hibrit modelin ve yaş ayrımı yapmayan modelin tahmin hatalarının karşılaştırılması; H2 için optimize edilmiş ve temel durumdaki tahsisin f1 ve f3 değerlerinin karşılaştırılması.
+**HBYS kayıtları.** Elektronik sağlık kayıtları, acil servis simülasyonlarının en yaygın girdi kaynağıdır; ancak eksik ya da tutarsız kayıtlar ve hatalı zaman damgaları gibi veri kalitesi sorunları içerebilir. Bu nedenle kayıtlar, acil servis simülasyonları için önerilen veri kalitesi çerçevesine göre sistematik olarak değerlendirilecektir [#91]. Saatlik geliş örüntüleri, acil servis gelişlerinin saatlik olasılıksal tahmini için önerilen yöntemlerle modellenecektir [#94].
 
-## 2.9 Ön Çalışma
+**Zaman-hareket analizi.** HBYS'de yer almayan süreç süreleri ve personel iş yükü, standart bir etkinlik sınıflamasıyla yapılan doğrudan gözlemle ölçülecektir. Bu yöntem, acil servis hekim ve hemşirelerinin zamanlarını nasıl dağıttığını ve iş kesintilerini ölçmek için başarıyla uygulanmıştır [#95]. Gözlemler, farklı vardiyaları ve haftanın farklı günlerini kapsayacak biçimde planlanacaktır. [YAZAR: gözlem süresi ve örneklem] Personelin uzun ve kesintili çalışma sırasındaki performans değişimi, modelde bir yorgunluk işleviyle temsil edilecektir. Acil hekimlerinde iş kesintisi, çoklu görev ve uykusuzluğun görev hatalarıyla ilişkili bulunması [#96] bu işlevin gerekçesini oluşturmaktadır. İşlevin biçimi ve katsayıları zaman-hareket verisinden kestirilecektir.
 
-Proje kapsamında konuya ilişkin bir ön literatür taraması yapılmış, depremde pediatrik yaralanmalar, pediatrik ani yük kapasitesi, acil servis simülasyonu ve kitlesel yaralanmada kaynak tahsisi başlıklarında 60 hakemli makale belirlenmiştir. [YAZAR: Varsa yürütücünün veya ekibin ön verisi, pilot modeli ya da veri erişimine ilişkin yazışma burada belirtilmeli.]
+**Kamera tabanlı yoğunluk ölçümü.** Mekânın kalabalık altındaki kullanımı ve refakatçi yoğunluğu, kimliksizleştirilmiş kamera görüntülerinden derin öğrenme tabanlı kişi sayımı ve kalabalık analizi yöntemleriyle ölçülecektir [#97, #98]. Görüntüler kişi tanımlamaya izin vermeyecek biçimde işlenecek ve yalnızca sayım ve yoğunluk verisi saklanacaktır. [YAZAR: kullanılacak kamera altyapısı ve KVKK/etik kurul izni] Ölçülen yoğunluk, modeldeki alan kapasitesi kısıtlarını ve refakatçi ajanlarının parametrelerini belirleyecektir. Mekân yerleşiminin süreç verimine etkisinin dijital ikizde temsil edilmesi, son dönem çalışmalarda önerilen bir yaklaşımdır [#79].
 
-## 2.10 Yöntemlerin İş Paketleriyle İlişkisi
+**Girdi modelleme ve belirsizlik.** Süre ve geliş verilerine olasılık dağılımları uydurulacak ve uyum Kolmogorov-Smirnov ve Anderson-Darling testleriyle sınanacaktır. Gerçek girdi dağılımının bilinmemesinden kaynaklanan girdi belirsizliği göz ardı edildiğinde simülasyon çıktıları yanıltıcı olabilmektedir [#92]. Bu nedenle parametreler tek bir nokta değeri yerine güven aralıklarıyla modele aktarılacak ve bu belirsizlik sonuçlara yansıtılacaktır. Doğrudan ölçülemeyen parametreler ise simülasyon çıktısı ile gerçek veri arasındaki farkı en aza indiren bir kalibrasyon yöntemiyle kestirilecektir [#93].
 
-| İP | Yöntem | Ara çıktı |
+İP1'in ara çıktıları, her parametrenin değerini, dağılımını, belirsizlik aralığını ve veri kaynağını gösteren **parametre tablosu** ile kliniğin olağan dönem **temel kapasite profilidir**. Kapasite profili, her kaynağın ortalama ve tepe kullanım oranlarını ve saatlik hasta yükünü içerecektir.
+
+**KYO senaryo profilleri.** Olağan dönem parametreleri, İP4'te KYO senaryolarının uygulanacağı temel durumu oluşturacaktır. Olay türüne özgü hasta karışımı ve geliş örüntüsü ise literatürden alınacaktır. Deprem senaryosu için 2023 depremlerine ait pediatrik veriler kullanılacaktır: başvuruların zamana göre dağılımı [#3, #12, #13], yaralanma türleri ve yaş dağılımı [#2, #7, #8], ezilme sendromu ve böbrek replasman tedavisi gereksinimi [#4, #6] ile yatış ve cerrahi oranları [#1, #3, #8]. KYO türlerine göre hasta kategorileri ve geliş örüntüleri için bütüncül hastane simülasyonu çalışmasından [#101] yararlanılacaktır. Patlama ve KBRN senaryoları için [KAYNAK GEREKLİ: Q1/Q2 pediatrik patlama ve KBRN KYO verisi taranacak].
+
+## 2.3. Dijital İkizin Geliştirilmesi (İP2)
+
+Sağlıkta simülasyon çalışmalarının yaklaşık üçte biri hibrit modeller kullanmaktadır [#30]. Acil serviste DES ile ABS'nin birlikte kullanımı kaynak çizelgelemesi [#44] ve hastane kapasitesi [#45] için uygulanmıştır. Yoğun bakım için geliştirilen bir dijital ikizde de süreçler ayrık olaylar, hasta ve klinisyenler ise ajanlar olarak modellenmiştir [#75]. Ajanlarla dijital ikizlerin sağlıkta bütünleştirilmesi de ayrıca tartışılmıştır [#73]. Bu projede iki yaklaşım aşağıdaki biçimde birleştirilecektir.
+
+**Kesikli olay simülasyonu (DES) bileşeni.** DES bileşeni hasta akışını ve kaynak kuyruklarını temsil edecektir. Akış; geliş, triyaj, resüsitasyon veya muayene, tetkik ve görüntüleme, konsültasyon, ileri girişim (ameliyathane), yatış (servis veya çocuk yoğun bakım) ve taburculuk ya da sevk aşamalarından oluşacaktır. KYO gelişleri, olay anından itibaren zamana göre değişen oranlı bir süreçle üretilecektir [KAYNAK GEREKLİ].
+
+**Ajan tabanlı simülasyon (ABS) bileşeni.** ABS bileşeni, akışı etkileyen aktörlerin davranışını temsil edecektir:
+- *Hasta ajanları* yaş grubu (bebek, çocuk, ergen), yaralanma türü, klinik ağırlık ve triyaj kategorisiyle tanımlanacaktır [#7, #8].
+- *Refakatçi ajanları* hastaya eşlik eden ebeveynin alan kullanımını ve akış üzerindeki etkisini temsil edecektir. [YAZAR: refakatçi davranış kuralları hangi veriye dayanacak? Kaynak yoksa zaman-hareket gözlemine dayandırılmalı.]
+- *Personel ajanları* hekim ve hemşirelerin görev atamasını ve iş yükünü temsil edecek; uzun ve kesintili çalışmada işlem süresinin uzaması yorgunluk işleviyle modellenecektir (Bölüm 2.2, [#96]).
+- *Triyaj davranışı*, çocuklarda KYO triyaj sistemlerinin bildirilen doğruluk ve aşırı ya da eksik triyaj oranlarına göre modellenecektir [#20, #28, #29]. Aşırı triyajın kritik kaynaklar üzerindeki etkisi de modele yansıtılacaktır [#26, #38].
+
+**Yazılım.** Model, ticari bir simülasyon paketi yerine proje ekibindeki endüstri mühendislerince geliştirilecektir. [YAZAR: sistemin adı ve programlama altyapısı] Bu tercih, modelin kurumun veri yapısına bağlanmasını, mekân modelinin kliniğe özgü olarak kurulmasını ve optimizasyon modülüyle doğrudan bütünleştirilmesini sağlayacak; ayrıca ticari lisans maliyeti doğmayacaktır.
+
+**Kaynaklar.** Modelde triyaj alanı, resüsitasyon ve gözlem yatakları, muayene odaları, çocuk acil hekimi ve hemşiresi, ameliyathane ve çocuk yoğun bakım yatakları kaynak olarak yer alacaktır. Bu kaynaklar, KYO'larda pediatrik bakımda darboğaz olarak bildirilen kaynaklar dikkate alınarak seçilmiştir [#4, #6, #11, #26].
+
+## 2.4. Doğrulama, Kalibrasyon ve Geçerleme (İP3)
+
+Sağlık dijital ikizi çalışmalarında doğrulama ve uygulama aşamalarının yetersiz kaldığı bilindiğinden [#67], bu aşama ayrı bir iş paketi olarak planlanmıştır.
+
+- **Doğrulama (verification):** Kodun kavramsal modele uygunluğu; adım adım izleme, uç değer testleri ve animasyon üzerinden yapılacak gözden geçirmelerle sınanacaktır [KAYNAK GEREKLİ].
+- **Kalibrasyon:** Parametreler, gözlenen ve modellenen değerler arasındaki farkı en aza indiren simülasyon tabanlı bir optimizasyonla ayarlanacaktır [#93]. Kalibrasyonda yalnızca veri döneminin ilk iki yılı kullanılacaktır.
+- **Geçerleme (validation):** Model, kalibrasyonda kullanılmayan son yılın verisiyle karşılaştırılacaktır. Saatlik başvuru sayısı, bekleme süresi, acil serviste kalış süresi ve yatış oranı için ortalama mutlak yüzde hata (MAPE) ve kök ortalama kare hata (RMSE) hesaplanacak ve **MAPE ≤ %15** kabul ölçütü olarak kullanılacaktır (H1). Gözlenen ve modellenen dağılımlar Kolmogorov-Smirnov testiyle, ortalamalar ise Welch t veya Mann-Whitney U testiyle karşılaştırılacaktır [KAYNAK GEREKLİ]. Bu aşamada acil servis simülasyonlarının gerçek veriyle geçerlenmesine ilişkin örnek yaklaşımlar dikkate alınacaktır [#32].
+- **Yüz geçerliliği:** Proje ekibindeki çocuk acil ve acil tıp uzmanları modelin davranışını ve animasyonunu değerlendirecektir.
+
+## 2.5. Stres Testi: KYO Senaryolarında Kırılma Noktalarının Belirlenmesi (İP4)
+
+Geçerlenmiş dijital ikiz, olağan dönem temel durumundan başlayarak kontrollü biçimde artırılan pediatrik hasta yüküyle **stres testine** tabi tutulacaktır. Stres testi, sistemin işlevini sürdürmekte zorlanacağı varsayımsal senaryolar üzerinden kapasitenin sınandığı bir yaklaşımdır. Bu yaklaşım, sağlık sistemlerinde veri temelli ajan tabanlı modellerle sistemin bakım sunamaz hâle geldiği eşikleri ve darboğazları belirlemek için kullanılmıştır [#103]. Hastane dayanıklılığını mekân, malzeme, personel, sistem, strateji ve hizmet bileşenlerinin etkileşimi olarak tanımlayan kavramsal çerçeve [#104] ise modeldeki kaynak sınıflamasına temel oluşturacaktır.
+
+**Yük artırımı.** Her KYO türü için pediatrik geliş hızı, temel durumun katları olarak (ör. 1×, 1,5×, 2×, … [YAZAR: üst sınır]) kademeli biçimde artırılacaktır. Hasta karışımı da olay türüne özgü profile göre değiştirilecektir; örneğin deprem senaryosunda ezilme yaralanmaları ve diyaliz gereksinimi bu profile eklenecektir [#4, #6]. Senaryolar aşağıdaki faktörlerle tanımlanacaktır:
+
+| Faktör | Düzeyler |
+|---|---|
+| KYO türü | Deprem, patlama, KBRN olayı |
+| Yük düzeyi | Temel duruma göre kademeli artış; düşük, orta ve yüksek şiddet bantları [YAZAR: sayısal tanım] |
+| Ek koşullar | Olayın başladığı saat (gündüz veya gece vardiyası), personelin bir bölümünün hastaneye ulaşamaması, sevk olanağı |
+
+**Kırılma noktasının tanımı.** Her senaryoda önceden tanımlanan performans göstergelerinin [#106] kritik eşiği aştığı en düşük yük düzeyi, o kaynak ve senaryo için kırılma noktası olarak kabul edilecektir. Kullanılacak göstergeler; kritik (kırmızı) çocukların müdahaleye erişim süresi, kaynak doluluk oranları, bekleyen hasta sayısı ve personel iş yüküdür. [YAZAR: her gösterge için kritik eşik değerleri; klinik ekip tarafından belirlenecek] Bu tanımla her senaryoda üç soru yanıtlanacaktır: Hangi kaynak ilk önce tükeniyor, darboğazlar hangi sırayla beliriyor ve sistem hangi yük düzeyinde işlevini yitiriyor? Hastanelerin ani yük kapasitesini, kapasiteyi sınırlayan etmenler üzerinden belirleyen simülasyon çalışmaları [#102] bu çözümleme için yöntemsel bir örnek oluşturmaktadır.
+
+**H2 ve H3'ün sınanması.** H2 için ilk tükenen kaynak ve kırılma noktasındaki yük düzeyi, KYO türleri arasında karşılaştırılacaktır. H3 için aynı senaryolar, triyaj doğruluğu, refakatçi yoğunluğu ve personel yorgunluğunun etkisinin kapatıldığı bir model sürümüyle de çalıştırılacak ve iki sürümdeki kırılma noktaları karşılaştırılacaktır.
+
+**Tekrar ve duyarlılık.** Her senaryo-yük bileşimi en az 30 bağımsız tekrarla çalıştırılacak; tekrar sayısı gerektiğinde güven aralığının yarı genişliğine göre artırılacaktır. Kırılma noktalarının girdi belirsizliğine [#92] ne kadar duyarlı olduğu, ajan tabanlı modeller için önerilen protokollere [#99, #100] göre parametrelerin ±%20 değiştirildiği bir duyarlılık analiziyle sınanacaktır.
+
+İP4'ün temel çıktısı, her KYO türü için kırılma noktalarını ve darboğaz sırasını gösteren **kapasite-dayanıklılık haritasıdır** (AS2, AS3).
+
+## 2.6. Kırılma Noktalarını İyileştiren Politikaların Çok Amaçlı Optimizasyonla Belirlenmesi (İP5)
+
+İP4'te belirlenen kırılma noktaları, İP5'te iyileştirilmesi hedeflenen sorunları tanımlayacaktır. Bu aşamada dijital ikiz bir optimizasyon algoritmasına bağlanacak ve kırılma noktalarını daha yüksek yük düzeylerine taşıyan kaynak kullanım politikaları aranacaktır.
+
+**Karar değişkenleri:** Zaman dilimlerine göre hekim ve hemşire sayıları ile görev dağılımı, resüsitasyon ve gözlem yatağı sayıları, ek alan açılması, ters triyajın (erken taburculuk) başlatılma eşiği [#18, #23] ve çocuk yoğun bakım ile ameliyathane için önceliklendirme kuralları.
+
+**Amaç fonksiyonları:**
+- **f1:** Kritik (kırmızı) çocukların müdahaleye erişim süresini en aza indirmek [#38].
+- **f2:** Tüm çocukların ortalama bekleme süresini en aza indirmek [#47].
+- **f3:** Personel iş yükünü (kişi başına kesintisiz çalışma süresi veya kullanım oranı) en aza indirmek.
+
+[YAZAR: v3'teki "mortalite riski" ve "alan kullanımı" amaçları eklenecek mi?]
+
+**Kısıtlar:** Toplam personel ve yatak üst sınırları, klinik olarak zorunlu en düşük personel düzeyleri, mekân kapasitesi ve pediatrik kitlesel kritik bakım önerilerindeki kapasite artırma sınırları [#16, #17].
+
+**Çözüm yöntemi:** Amaç fonksiyonlarının değerleri ancak dijital ikizin çalıştırılmasıyla hesaplanabildiğinden, simülasyon tabanlı optimizasyon kullanılacaktır. Acil serviste ve afet ortamında çok amaçlı simülasyon-optimizasyon uygulamaları bu yaklaşımı desteklemektedir [#47, #60]. Arama algoritması olarak NSGA-II kullanılacaktır [#89]. Hesaplama yükünün yüksek olması durumunda vekil model (metamodel) kullanımı değerlendirilecektir [#49]. Pareto çözümlerinin kalitesi hipervolüm göstergesiyle izlenecektir [KAYNAK GEREKLİ]. H4, optimize edilen politikalar ile mevcut uygulamanın f1, f2 ve f3 değerlerinin eşleştirilmiş karşılaştırmasıyla sınanacaktır.
+
+**Senaryo analiz arayüzü.** Sonuçların klinik ekip tarafından incelenebilmesi için, kullanıcının bir senaryo seçerek (olay türü, şiddet, başlangıç saati) dijital ikizin öngördüğü darboğazları ve Pareto çözümlerini görebileceği basit bir arayüz hazırlanacaktır. Bu arayüz projenin ana çıktısı değil, bulguların aktarılmasına yarayan yardımcı bir araçtır. [YAZAR: arayüz biçimi (ör. web tabanlı gösterge paneli)]
+
+## 2.7. Politikaların Masa Başı Tatbikatla Klinik Değerlendirmesi (İP6)
+
+İP5'te belirlenen politikalar, KTÜ Çocuk Acil Kliniği ekibiyle yapılacak masa başı KYO tatbikatlarında sınanacaktır. Tatbikatta karar vericiler aynı senaryoyu önce kendi uygulamalarıyla, ardından dijital ikizin önerdiği politikalar ışığında yönetecektir. Önerilen politikalar ile ekip kararları karşılaştırılacak, politikaların klinik uygulanabilirliği değerlendirilecek ve arayüzün kullanılabilirliği standart bir ölçekle ölçülecektir. [YAZAR: ölçek; KAYNAK GEREKLİ] Bu iş paketi bir yaygınlaştırma faaliyeti değil, model bulgularının klinik ortamda doğrulanmasıdır.
+
+## 2.8. Değişkenler
+
+| Tür | Değişken | İlgili İP |
 |---|---|---|
-| İP1 | Geriye dönük kayıt incelemesi, literatürden parametre derleme, uzman görüşü, dağılım uydurma | Parametre tablosu, kimliksizleştirilmiş veri seti |
-| İP2 | DES + ABS hibrit modelleme, doğrulama ve geçerleme | Geçerlenmiş simülasyon modeli, geçerleme raporu |
-| İP3 | Simülasyon tabanlı çok amaçlı optimizasyon | Optimizasyon modeli, Pareto çözüm kümeleri |
-| İP4 | Senaryo analizi, deney tasarımı, duyarlılık analizi | Senaryo raporu, karar destek aracı |
+| Bağımsız (karar) | Personel sayıları ve görev dağılımı, yatak ve alan sayıları, ters triyaj eşiği, önceliklendirme kuralları | İP5 |
+| Bağımsız (senaryo) | KYO türü, yük düzeyi (temel duruma göre artış), başlangıç saati, personel erişilebilirliği, sevk olanağı | İP4 |
+| Bağımsız (model) | Triyaj doğruluğu, refakatçi yoğunluğu, personel yorgunluğu | İP4 (H3 ve duyarlılık analizi) |
+| Bağımlı | Kritik çocukların müdahaleye erişim süresi (f1) | İP4–İP5 |
+| Bağımlı | Ortalama bekleme süresi ve acil serviste kalış süresi (f2) | İP3–İP5 |
+| Bağımlı | Personel iş yükü (f3) | İP4–İP5 |
+| Bağımlı | Kaynak doluluk oranları, bekleyen hasta sayısı | İP4 (darboğaz analizi) |
+| Bağımlı | Kırılma noktası (bir göstergenin kritik eşiği aştığı en düşük yük düzeyi) | İP4 |
+
+## 2.9. İstatistiksel Yöntemler
+
+- **Girdi verileri (İP1):** Tanımlayıcı istatistikler, dağılım uydurma, Kolmogorov-Smirnov ve Anderson-Darling uyum testleri; HBYS kayıtlarında eksik ve tutarsız kayıt analizi [#91].
+- **Geçerleme (İP3, H1):** MAPE ve RMSE; Kolmogorov-Smirnov, Welch t veya Mann-Whitney U testleri.
+- **Simülasyon çıktıları (İP4–İP5):** Tekrarlar üzerinden ortalamalar ve %95 güven aralıkları; politikaların karşılaştırılmasında ortak rastgele sayılarla eşleştirilmiş karşılaştırmalar [KAYNAK GEREKLİ].
+- **Stres testi (İP4, H2–H3):** Her senaryo ve yük düzeyinde göstergelerin kritik eşiği aşma olasılığı; kırılma noktaları için güven aralıkları; KYO türleri ve model sürümleri arasında kırılma noktalarının karşılaştırılması.
+- **Duyarlılık (İP4):** Parametrelerin ±%20 değiştirilmesi; ajan tabanlı modeller için önerilen duyarlılık protokolleri [#99, #100].
+- **Optimizasyon (İP5, H4):** Hipervolüm göstergesi; optimize edilen ve mevcut politikaların f1, f2 ve f3 değerlerinin eşleştirilmiş karşılaştırması.
+
+## 2.10. Ön Çalışma
+
+Proje için 112 hakemli makaleyi kapsayan bir ön literatür taraması yapılmıştır. Tarama; pediatrik afet yaralanmaları, ani yük kapasitesi, acil servis simülasyonu, KYO'da kaynak tahsisi, sağlıkta dijital ikiz, simülasyon girdi modelleme, stres testi ve parametrelendirme için veri dönemi seçimi konularını kapsamaktadır. Yürütücünün daha önce hazırladığı proje taslağında (PEDI-TWIN) kurgulanan model yapısı, bu başvurunun temelini oluşturmuştur. [YAZAR: Kliniğin mevcut verisine ilişkin ön analiz, kat planı veya pilot model varsa burada belirtilmeli.]

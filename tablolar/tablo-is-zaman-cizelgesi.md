@@ -1,14 +1,25 @@
 # İş-Zaman Çizelgesi
 
-<!-- TASLAK v1 (03.12.2026). Kurallar: AGENTS.md. Süreler 24 aylık varsayıma göre önerildi [YAZAR: proje süresi]. Kişiler [YAZAR] ile işaretli; isimler PBS içindeki Proje Personeli listesiyle aynı olmalı. -->
-<!-- Formda aylar 1–36 sütunlarıyla işaretlenir; burada ay aralığı olarak verildi. "Başarıdaki Önemi (%)" toplamı 100 olmalı. Literatür taraması, rapor yazımı, makale yazımı, sonuç paylaşımı ve malzeme alımı İP olarak gösterilmez. Yüzdeler taslak öneridir [YAZAR]. -->
+<!-- TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. 36 ay (v3'e göre; [YAZAR: onay]). Önem sütunu toplamı 100. Literatür taraması, rapor, yayın ve malzeme alımı İP olarak gösterilmemiştir. -->
 
 | İP No | İş Paketi Adı | Başarıdaki Önemi (%) | Kim(ler) Tarafından | Aylar |
 |---|---|---|---|---|
-| 1 | Veri toplama ve model girdilerinin oluşturulması | 20 | [YAZAR] | 1–6 |
-| 2 | Hibrit simülasyon modelinin kurulması, doğrulanması ve geçerlenmesi | 30 | [YAZAR] | 4–14 |
-| 3 | Çok amaçlı simülasyon-optimizasyon modelinin geliştirilmesi | 30 | [YAZAR] | 12–20 |
-| 4 | Senaryo analizi ve karar destek aracının geliştirilmesi | 20 | [YAZAR] | 18–24 |
+| 1 | Olağan dönem verisinin toplanması ve model parametrelerinin belirlenmesi | 20 | E. Türe, A. Gündüz, A. K. Özkaya, S. Paslı, A. S. Şahin, E. N. İldeş, mühendisler [YAZAR], bursiyerler | 1–8 |
+| 2 | Çocuk acil servisinin dijital ikizinin geliştirilmesi | 25 | E. Türe, A. Gündüz, A. K. Özkaya, E. N. İldeş, mühendisler [YAZAR], bursiyerler | 6–18 |
+| 3 | Dijital ikizin doğrulanması, kalibrasyonu ve geçerlenmesi | 15 | E. Türe, tüm klinisyen araştırmacılar, mühendisler [YAZAR], bursiyerler | 16–22 |
+| 4 | KYO senaryolarında stres testi ve kırılma noktalarının belirlenmesi | 15 | E. Türe, S. Paslı, A. S. Şahin, A. Gündüz, mühendisler [YAZAR], bursiyerler | 21–28 |
+| 5 | Kırılma noktalarını iyileştiren politikaların çok amaçlı optimizasyonla belirlenmesi | 20 | E. Türe, mühendisler [YAZAR], bursiyerler; klinik değerlendirme: A. Gündüz, A. K. Özkaya | 25–33 |
+| 6 | Politikaların masa başı tatbikatla klinik değerlendirmesi | 5 | E. Türe, tüm klinisyen araştırmacılar, mühendisler [YAZAR] | 32–36 |
 | | **Toplam** | **100** | | |
 
-<!-- Çakışmalar bilinçli: İP2 kavramsal modeli İP1 verisi tamamlanmadan başlar; İP3, İP2 geçerlemesi biterken başlar; İP4 senaryo tasarımı İP3 sonuçlanırken başlar. -->
+**Çubuk gösterim (aylar 1–36):**
+
+```
+İP  1        10        20        30     36
+1   ████████····························
+2   ·····█████████████··················
+3   ···············███████··············
+4   ····················████████········
+5   ························█████████···
+6   ·······························█████
+```

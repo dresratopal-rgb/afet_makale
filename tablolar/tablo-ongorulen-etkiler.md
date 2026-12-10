@@ -1,3 +1,4 @@
+<!-- KULLANILMIYOR (10.12.2026): güncel form 28/01/2025'te bu tablo yok; içerik İP tablolarına ve Bölüm 4.2–4.3'e taşındı. Silme kararı yazarın. -->
 # Projeden Oluşması Öngörülen Etkiler
 
 <!-- TASLAK v1 (03.12.2026). Kurallar: AGENTS.md. Zamanlar proje başlangıcından itibaren 6 aylık dilimlerle; 24 aylık süre varsayımı [YAZAR]. Sayılar taslak öneridir, yazar onayı gerekir. -->

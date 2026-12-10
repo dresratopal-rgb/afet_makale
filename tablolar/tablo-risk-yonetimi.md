@@ -1,3 +1,4 @@
+<!-- KULLANILMIYOR (10.12.2026): güncel form 28/01/2025'te bu tablo yok; içerik İP tablolarına ve Bölüm 4.2–4.3'e taşındı. Silme kararı yazarın. -->
 # Risk Yönetimi Tablosu
 
 <!-- TASLAK v1 (03.12.2026). Kurallar: AGENTS.md. Süreler 24 aylık varsayıma göre önerildi [YAZAR: proje süresi]. Kişiler [YAZAR] ile işaretli; isimler PBS içindeki Proje Personeli listesiyle aynı olmalı. -->

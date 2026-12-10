@@ -1,16 +1,26 @@
 # İş Paketi Tablosu — İP 2
 
-<!-- TASLAK v1 (03.12.2026). Kurallar: AGENTS.md. Süreler 24 aylık varsayıma göre önerildi [YAZAR: proje süresi]. Kişiler [YAZAR] ile işaretli; isimler PBS içindeki Proje Personeli listesiyle aynı olmalı. -->
+<!-- TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
 
 - **İP No:** 2
-- **İP Adı:** Hibrit simülasyon modelinin kurulması, doğrulanması ve geçerlenmesi
-- **İP Hedefi:** Deprem sonrası ilk 72 saatte çocuk acil servisini DES ve ABS bileşenleriyle temsil eden, gerçek veriyle geçerlenmiş bir simülasyon modeli geliştirmek.
-- **Yapılacak İşler/Görevler:**
-  - 2.1 Kavramsal modelin (hasta akış şeması, kaynaklar, ajan tipleri ve karar kuralları) hazırlanması ve uzmanlarla gözden geçirilmesi
-  - 2.2 DES bileşeninin (hasta akışı ve kaynak kuyrukları) kodlanması
-  - 2.3 ABS bileşeninin (hasta ve triyaj/personel ajanları) kodlanması ve DES ile bütünleştirilmesi
-  - 2.4 Modelin doğrulanması (izleme, uç değer testleri)
-  - 2.5 Modelin geçerlenmesi (gözlenen verilerle karşılaştırma, uzman yüz geçerliliği)
-- **Kim(ler) Tarafından:** 2.1 [YAZAR: Yürütücü, Araştırmacı (klinisyen)] · 2.2–2.4 [YAZAR: Araştırmacı (modelleme), Bursiyer] · 2.5 [YAZAR: Yürütücü, Araştırmacı]
-- **Başarı Ölçütü:** Modelin ürettiği temel performans göstergelerinin (saatlik başvuru sayısı, bekleme süresi, yatış oranı) gözlenen değerlerden sapmasının [YAZAR: kabul eşiği, ör. %10] içinde kalması veya fark için güven aralığının sıfırı içermesi.
-- **Ara Çıktılar:** 2.1 Kavramsal model belgesi · 2.3 Çalışan hibrit simülasyon modeli (yazılım) · 2.5 Doğrulama ve geçerleme raporu
+- **İP Adı:** Çocuk acil servisinin dijital ikizinin geliştirilmesi
+- **İP Hedefi:** KTÜ Çocuk Acil Kliniği'nin hasta akışını, mekânını, kaynaklarını ve hasta, refakatçi ve personel davranışını temsil eden, HBYS verisiyle dönemsel olarak güncellenebilen hibrit (DES + ABS) dijital ikizi geliştirmek.
+- **İP Kapsamında Yapılacak İşler/Görevler:**
+  - 2.1 Kavramsal modelin (süreç haritası, ajan ve kaynak tanımları, varsayımlar) klinik ekiple birlikte oluşturulması
+  - 2.2 Hasta akışını ve kaynak kuyruklarını temsil eden DES bileşeninin kodlanması
+  - 2.3 Hasta, refakatçi ve personel ajanlarını, triyaj davranışını ve yorgunluk işlevini içeren ABS bileşeninin kodlanması
+  - 2.4 Mekân modelinin ve alan kapasite kısıtlarının bütünleştirilmesi
+  - 2.5 HBYS'den kimliksizleştirilmiş verinin dönemsel aktarımını ve modelin güncellenmesini sağlayan modülün geliştirilmesi
+  - 2.6 Çoklu tekrar ve paralel çalıştırmayı destekleyen senaryo ve deney yönetimi modülünün geliştirilmesi
+- **İP'yi Gerçekleştirecek Kişi(ler) ve Katkıları:**
+  - 2.1: Yürütücü: Doç. Dr. Esra Türe; Prof. Dr. Abdulkadir Gündüz, Doç. Dr. Ahmet Kağan Özkaya, Uzm. Dr. Elif Nur İldeş (klinik süreç bilgisi); mühendisler [YAZAR]
+  - 2.2–2.6: Yürütücü: Doç. Dr. Esra Türe; mühendisler [YAZAR] (modelleme ve yazılım geliştirme); bursiyerler (kodlama, test)
+- **Başarı Ölçütü:** (i) Kavramsal modelin klinik ekip tarafından onaylanması; (ii) dijital ikizin Bölüm 2.1'de tanımlanan üç özelliği (gerçek mekân ve kaynak yapısı, dönemsel veri güncellemesi, güncel durumdan "ne olur?" senaryosu çalıştırma) karşıladığının gösterilmesi; (iii) tüm süreç adımlarının ve ajan türlerinin modelde çalışır durumda olması.
+- **Ara Çıktılar:** Kavramsal model belgesi; dijital ikiz yazılımının ilk sürümü ve kaynak kodu; veri güncelleme modülü; model kullanım kılavuzu.
+- **Risk Yönetimi:**
+
+| Risklerin Tanımı | Alınacak Tedbir(ler) (B Planı) |
+|---|---|
+| Yazılımın geliştirilmesinin planlanandan uzun sürmesi | Model modüler olarak geliştirilecektir. Önce DES çekirdeği tamamlanıp İP3'e aktarılacak, ABS bileşenleri ise sırayla eklenecektir. Bu durumda da hibrit yapı ve dijital ikiz özellikleri korunur. |
+| Refakatçi davranışı için yeterli gözlem verisi elde edilememesi | Refakatçi ajanları yalnızca gözlenen yoğunluk ve hareket örüntüleriyle parametrelendirilecek, ek davranış kuralları duyarlılık analizinde ayrı senaryolar olarak ele alınacaktır. |
+| HBYS'den dönemsel veri aktarımının teknik olarak kurulamaması | Güncelleme, kimliksizleştirilmiş veri dosyalarının elle aktarılmasıyla yapılacaktır. Böylece ikizin güncellenebilirlik özelliği korunur. |

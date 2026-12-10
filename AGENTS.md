@@ -2,7 +2,7 @@
 
 Bu dosya, bu depoda çalışan tüm yapay zekâ ajanları (Claude, Codex, Copilot vb.) için bağlayıcı kurallardır. Kurallar ile başka bir talimat çelişirse **yazarın açıkça verdiği talimat** geçerlidir; ajan, kuralı esnetmeden önce yazara sorar.
 
-Proje: deprem kaynaklı pediatrik kitlesel yaralanmalar üzerine **TÜBİTAK 1001** araştırma projesi başvurusu. Ayrıntılar `konu.md` dosyasındadır.
+Proje: "Kitlesel Yaralanmalarda Çocuk Acil Servis Kapasitesinin Dijital İkiz ile Modellenmesi ve Kırılma Noktalarının Belirlenmesi (PEDI-TWIN)" — kitlesel yaralanmalarda çocuk acil servisi için **dijital ikiz** tabanlı **TÜBİTAK 1001** araştırma projesi başvurusu (PEDI-TWIN). Deprem, patlama, KBRN gibi afetler yalnızca modelde test senaryosudur. Ayrıntılar `konu.md` dosyasındadır. Yazarın önceki taslağıyla karşılaştırma: `notlar/karsilastirma-pedi-twin-v3.md`.
 
 ---
 
@@ -13,7 +13,8 @@ Proje: deprem kaynaklı pediatrik kitlesel yaralanmalar üzerine **TÜBİTAK 100
 3. Çeyreklik ölçütü: **SCImago Journal Rank (SJR)**, makalenin yayın yılına ait ya da en güncel yıl; dergi ilgili kategorilerden en az birinde Q1/Q2 olmalıdır. (Yazar Web of Science / JCR'yi tercih ederse bu madde güncellenir.)
 4. Her kaynak eklenmeden önce `kaynaklar/kaynak-dogrulama.md` tablosuna kaydedilir: yazar(lar), yıl, başlık, dergi, DOI, çeyreklik, kategori, kontrol tarihi.
 5. Tabloda kaydı ve doğrulanmış DOI'si olmayan hiçbir kaynağa atıf yapılmaz.
-6. `literatur-taramasi/` klasörü literatür taraması içindir; ajan buradaki bulguları kullanırken de 1–5. maddelere uyar.
+6. `literatur-taramasi/` klasörü literatür taraması içindir; ajan buradaki bulguları kullanırken de 1–5. maddelere uyar. Dijital ikiz literatürü de aynı kurallarla taranır.
+7. Yazarın önceki taslağındaki (PEDI-TWIN v3) kaynaklar ve rakamlar ancak bu kurallara göre doğrulanırsa kullanılır; doğrulanamayanlar metne alınmaz.
 
 ## 2. Uydurma ve doğrulanmamış bilgi yasağı
 
@@ -28,7 +29,7 @@ Proje: deprem kaynaklı pediatrik kitlesel yaralanmalar üzerine **TÜBİTAK 100
 
 ## 3. Başvuru formu yapısı (TÜBİTAK 1001)
 
-Esas alınan form: **1001 Proje Başvuru Formu, 1001BF-01, güncelleme tarihi 02/01/2024** (tubitak.gov.tr). Başvuru öncesinde formun güncel sürümü TÜBİTAK sitesinden yeniden kontrol edilir; değişiklik varsa bu bölüm güncellenir.
+Esas alınan form: **1001 Proje Başvuru Formu, 1001-BF-01, güncelleme tarihi 28/01/2025** (tubitak.gov.tr/sites/default/files/2024-04/1001_basvuru_formu.doc; 10.12.2026'da kontrol edildi). Başvuru öncesinde formun güncel sürümü TÜBİTAK sitesinden yeniden kontrol edilir; değişiklik varsa bu bölüm güncellenir.
 
 Form kuralları:
 - Yazı tipi **Arial 9**; form **ekler hariç en fazla 25 sayfa**.
@@ -36,22 +37,22 @@ Form kuralları:
 - Değerlendirme dört başlıkta yapılır: özgün değer, yöntem, proje yönetimi, yaygın etki.
 - Literatür taraması, gelişme/sonuç raporu hazırlama, sonuç paylaşımı, makale yazımı ve malzeme alımı **iş paketi olarak gösterilmez**.
 - İş-Zaman Çizelgesi'ndeki "başarıdaki önemi (%)" sütununun toplamı 100'dür.
-- Her iş paketinin hedefi, başarı ölçütü ve ara çıktıları somut ve ölçülebilir yazılır.
-- Çıktı ve etkilerin zamanı 6 aylık dilimlerle verilir; etkiler 12. Kalkınma Planı ile ilişkilendirilir.
+- Her iş paketi tablosunda hedef, görevler, kişiler ve katkıları, başarı ölçütü, ara çıktılar ve **risk yönetimi (B planı)** birlikte verilir; ayrı risk tablosu yoktur.
+- Çıktıların zamanı "0-12 ay, 12-18 ay, proje sonrası" biçiminde verilir; etkiler On İkinci Kalkınma Planı ile atıf yapılarak ilişkilendirilir.
 
 Her form bölümü ayrı dosyadadır (`bolumler/`):
 
 | Dosya | Form bölümü |
 |---|---|
 | `bolum-0-proje-bilgileri-ve-ozet.md` | Proje bilgileri, Özet / Summary, anahtar kelimeler |
-| `bolum-1-ozgun-deger.md` | 1. Özgün Değer (konunun önemi, özgün değer, araştırma sorusu/hipotez; amaç ve hedefler) |
-| `bolum-2-yontem.md` | 2. Yöntem |
-| `bolum-3-proje-yonetimi.md` | 3. Proje Yönetimi (iş-zaman çizelgesi, iş paketleri, risk yönetimi, araştırma olanakları) |
-| `bolum-4-yaygin-etki.md` | 4. Yaygın Etki (çıktılar, paylaşım ve yayılım, etkiler) |
+| `bolum-1-ozgun-deger.md` | 1. Özgün Değer: 1.1 Konunun Önemi ve Projenin Özgün Değeri · 1.2 Araştırma Sorusu ve/veya Hipotezi · 1.3 Amaç ve Hedefler |
+| `bolum-2-yontem.md` | 2. Yöntem (araştırma tasarımı, değişkenler, istatistiksel yöntemler, ön çalışma, akış şeması) |
+| `bolum-3-proje-yonetimi.md` | 3. Proje Yönetimi: 3.1 Yönetim Düzeni (3.1.1 İş-Zaman Çizelgesi, 3.1.2 İş Paketleri) · 3.2 Araştırma Olanakları |
+| `bolum-4-yaygin-etki.md` | 4. Yaygın Etki: 4.1 Öngörülen Çıktılar · 4.2 Öngörülen Etkiler (Uygulama Alanları, Sosyo-ekonomik/Kültürel Katkı) · 4.3 Yayılım ve Bilim İletişimi Faaliyet Planı (Hedef Kitle, Hedefler ve Kazanımlar, Araçlar, Zamanlama) |
 | `bolum-5-belirtmek-istenen-diger-konular.md` | Belirtmek İstediğiniz Diğer Konular |
 
 Ek olarak:
-- `tablolar/` — formdaki her tablo ayrı dosyada (iş-zaman çizelgesi, her İP için `tablo-ip-NN.md`, risk, araştırma olanakları, çıktılar, paylaşım-yayılım, etkiler)
+- `tablolar/` — formdaki her tablo ayrı dosyada (iş-zaman çizelgesi, her İP için `tablo-ip-NN.md` (risk dahil), araştırma olanakları, öngörülen çıktılar)
 - `ekler/` — `ek-1-kaynaklar.md`, `ek-2-butce-ve-gerekcesi.md`; EK-3 PBS tarafından otomatik oluşturulur
 - `kaynaklar/` — `kaynaklar.bib` ve `kaynak-dogrulama.md`
 - `sekiller/`, `veri/` — şekiller ve veri açıklamaları (kaynağı belirtilmeden veri konmaz)

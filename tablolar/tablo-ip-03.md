@@ -1,16 +1,23 @@
 # İş Paketi Tablosu — İP 3
 
-<!-- TASLAK v1 (03.12.2026). Kurallar: AGENTS.md. Süreler 24 aylık varsayıma göre önerildi [YAZAR: proje süresi]. Kişiler [YAZAR] ile işaretli; isimler PBS içindeki Proje Personeli listesiyle aynı olmalı. -->
+<!-- TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
 
 - **İP No:** 3
-- **İP Adı:** Çok amaçlı simülasyon-optimizasyon modelinin geliştirilmesi
-- **İP Hedefi:** Kritik çocuk hastaların tedaviye erişim süresi, bekleme süresi ve kaynak maliyeti arasındaki ödünleşimi gösteren Pareto-optimal kaynak tahsis çözümlerini elde etmek.
-- **Yapılacak İşler/Görevler:**
-  - 3.1 Karar değişkenleri, amaç fonksiyonları ve kısıtların matematiksel olarak tanımlanması
-  - 3.2 Simülasyon modelinin çok amaçlı arama algoritmasına (ör. NSGA-II) bağlanması
-  - 3.3 Hesaplama süresini azaltmak için metamodel (vekil model) kullanımının sınanması
-  - 3.4 Algoritma parametrelerinin ayarlanması ve Pareto çözüm kümelerinin elde edilmesi
-  - 3.5 Pareto çözümleri arasından seçim yönteminin belirlenmesi
-- **Kim(ler) Tarafından:** 3.1 [YAZAR: Yürütücü, Araştırmacı (optimizasyon)] · 3.2–3.4 [YAZAR: Araştırmacı (optimizasyon), Bursiyer] · 3.5 [YAZAR: Yürütücü]
-- **Başarı Ölçütü:** Temel durum (mevcut) tahsise göre en az bir amaçta iyileşme sağlayan ve diğer amaçları kötüleştirmeyen Pareto çözümlerinin bulunması; çözüm kümesinin kalitesinin hipervolüm göstergesiyle raporlanması. [YAZAR: sayısal hedef]
-- **Ara Çıktılar:** 3.1 Matematiksel model belgesi · 3.2 Optimizasyon yazılımı · 3.4 Pareto çözüm kümeleri ve analiz raporu
+- **İP Adı:** Dijital ikizin doğrulanması, kalibrasyonu ve geçerlenmesi
+- **İP Hedefi:** Dijital ikizin kavramsal modele uygun çalıştığını doğrulamak, ikizi veri döneminin ilk iki yılıyla kalibre etmek ve kalibrasyonda kullanılmayan son yılın verisiyle geçerlemek (H1).
+- **İP Kapsamında Yapılacak İşler/Görevler:**
+  - 3.1 Adım adım izleme, uç değer testleri ve animasyon üzerinden kontrolle doğrulamanın yapılması
+  - 3.2 Doğrudan ölçülemeyen parametrelerin simülasyon tabanlı optimizasyonla kestirilmesi (kalibrasyon)
+  - 3.3 Son yılın verisiyle MAPE, RMSE ve istatistiksel testler kullanılarak geçerlemenin yapılması
+  - 3.4 Model davranışının klinik ekip tarafından değerlendirilmesi (yüz geçerliliği)
+- **İP'yi Gerçekleştirecek Kişi(ler) ve Katkıları:**
+  - 3.1–3.3: Yürütücü: Doç. Dr. Esra Türe; mühendisler [YAZAR] (doğrulama ve kalibrasyon); bursiyerler (analiz)
+  - 3.4: Yürütücü: Doç. Dr. Esra Türe; Prof. Dr. Abdulkadir Gündüz, Doç. Dr. Ahmet Kağan Özkaya, Doç. Dr. Sinan Paslı, Dr. Öğr. Üyesi Abdul Samet Şahin, Uzm. Dr. Elif Nur İldeş (klinik yüz geçerliliği)
+- **Başarı Ölçütü:** Saatlik başvuru sayısı, bekleme süresi, acil serviste kalış süresi ve yatış oranında MAPE ≤ %15; gözlenen ve modellenen dağılımların Kolmogorov-Smirnov testinde %5 düzeyinde farklı bulunmaması; klinik ekibin yüz geçerliliği onayı. [YAZAR: eşik onayı]
+- **Ara Çıktılar:** Doğrulama ve geçerleme raporu; kalibre edilmiş parametre seti; geçerlenmiş dijital ikiz sürümü.
+- **Risk Yönetimi:**
+
+| Risklerin Tanımı | Alınacak Tedbir(ler) (B Planı) |
+|---|---|
+| MAPE ≤ %15 ölçütünün bazı göstergelerde sağlanamaması | Sapmanın kaynağı duyarlılık analiziyle belirlenecek, ilgili alt süreç için ek zaman-hareket gözlemi yapılarak model yeniden kalibre edilecektir. Ölçütün sağlanamadığı göstergeler raporda açıkça belirtilecek ve stres testi sonuçları yorumlanırken belirsizlik kaynağı olarak dikkate alınacaktır. |
+| Kalibrasyonun hesaplama süresinin uzun olması | Kalibre edilecek parametreler, duyarlılık analiziyle belirlenen en etkili parametrelerle sınırlandırılacaktır. |
