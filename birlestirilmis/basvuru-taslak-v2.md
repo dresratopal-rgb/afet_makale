@@ -479,7 +479,7 @@ Projenin en kritik riskleri, veri erişimi ve kamera verisi için gerekli izinle
 | Çocuk Acil Servis Klinik Altyapısı | Karadeniz Teknik Üniversitesi Tıp Fakültesi | Zaman-hareket gözlemleri; mekân verisi; model doğrulama (İP1, İP3) |
 | Görüntüleme Sistemleri (Kamera Altyapısı) | Karadeniz Teknik Üniversitesi Tıp Fakültesi | Kimliksizleştirilmiş görüntüden mekân yoğunluğu ölçümü (İP1) |
 | KTÜ Simülasyon Merkezi (Simülasyon Laboratuvarı) | Karadeniz Teknik Üniversitesi | Politikaların masa başı tatbikatlarla değerlendirilmesi (İP6) |
-| Bilgisayar Laboratuvarı ve Yüksek Performanslı Bilgisayarlar (v3: min. 32 GB RAM, NVIDIA GPU, çok çekirdekli işlemci) [YAZAR: teyit] | Karadeniz Teknik Üniversitesi | Dijital ikizin geliştirilmesi, paralel senaryo deneyleri, NSGA-II optimizasyonu, görüntü işleme (İP1–İP5) |
+| Bilgisayar Laboratuvarı ve Yüksek Performanslı Bilgisayarlar (en az 32 GB RAM, NVIDIA GPU, çok çekirdekli işlemci) [YAZAR: teyit] | Karadeniz Teknik Üniversitesi | Dijital ikizin geliştirilmesi, paralel senaryo deneyleri, NSGA-II optimizasyonu, görüntü işleme (İP1–İP5) |
 | Endüstri mühendislerinin geliştireceği simülasyon sistemi [YAZAR: adı, altyapısı] | [YAZAR: geliştiren ekip/birim] | Dijital ikizin DES + ABS çekirdeği (İP2–İP5) |
 | Veri Analiz Yazılımları (Python, R vb.) | Karadeniz Teknik Üniversitesi | Veri işleme, girdi modelleme, istatistiksel analiz (İP1, İP3, İP4) |
 | Klinik Uzmanlık ve Multidisipliner İnsan Kaynağı | Karadeniz Teknik Üniversitesi | Kavramsal model, klinik doğrulama, senaryo ve eşik tanımı, tatbikat (İP2–İP6) |
