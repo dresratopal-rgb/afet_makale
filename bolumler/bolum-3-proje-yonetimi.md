@@ -1,14 +1,14 @@
 # 3. Proje Yönetimi
 
 <!-- Kurallar: AGENTS.md. Form: 1001-BF-01 (28/01/2025).
-TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Tablolar ayrı dosyalardadır; birleştirme aşamasında buraya yerleştirilecektir.
+TASLAK v4 (10.12.2026): yazar onayıyla ikinci, daha derin hümanizasyon (içerik, atıflar ve sayılar değişmedi). Tablolar ayrı dosyalardadır; birleştirme aşamasında buraya yerleştirilecektir.
 Süre 36 ay ve ekip yazarın PEDI-TWIN v3 taslağından alındı [YAZAR: onay]. Yazar kararı (10.12.2026): İP sayısı yeni kurguya göre belirlendi; PAKİ ve Delphi yok. -->
 
 ## 3.1. Yönetim Düzeni: İş-Zaman Çizelgesi ve İş Paketleri
 
-Proje 36 ay sürecek ve birbirini izleyen, kısmen örtüşen altı iş paketiyle yürütülecektir. İş paketleri, Yöntem bölümünde tanımlanan aşamalara karşılık gelmektedir (Bölüm 2.1, Şekil 2.1). Proje yürütücüsü Doç. Dr. Esra Türe, tüm iş paketlerinin yürütülmesinden sorumludur. Proje ekibi, çocuk acil ve acil tıp alanlarından klinisyen araştırmacılar ile modelleme ve yazılım geliştirmeden sorumlu endüstri mühendislerinden [YAZAR: ad, unvan, kurum] ve bursiyerlerden oluşmaktadır.
+Proje 36 ay sürecek ve birbirini izleyen, yer yer örtüşen altı iş paketinden oluşacaktır. Her iş paketi, Yöntem bölümünde anlatılan bir aşamaya karşılık gelir (Bölüm 2.1, Şekil 2.1). Tüm iş paketlerinin yürütülmesinden proje yürütücüsü Doç. Dr. Esra Türe sorumludur. Ekibimiz, çocuk acil ve acil tıp alanlarından klinisyen araştırmacılar ile modelleme ve yazılım geliştirmeden sorumlu endüstri mühendislerinden [YAZAR: ad, unvan, kurum] ve bursiyerlerden oluşmaktadır.
 
-İş paketleri birbirine şu şekilde bağlıdır. İP2'nin kavramsal model aşaması, İP1'de veri toplama sürerken başlayacaktır. İP3'te, İP2'de geliştirilen ikiz İP1 verisiyle kalibre edilecek ve geçerlenecektir. İP4 yalnızca geçerlenmiş ikiz üzerinde yürütülecek, İP5 ise İP4'te belirlenen kırılma noktalarını iyileştiren politikaları arayacaktır. İP6'da bu politikalar klinik ekiple masa başı tatbikatlarda sınanacaktır. İş paketleri arasındaki kısmi örtüşmeler, bir paketteki gecikmenin projenin tamamını durdurmaması için planlanmıştır. Form kuralları gereğince literatür taraması, raporlama, yayın ve malzeme alımı iş paketi olarak gösterilmemiştir.
+İş paketleri birbirine zincir gibi bağlıdır. İP1'de veri toplanırken İP2'de kavramsal model kurulmaya başlanacak; İP3'te bu ikiz İP1 verisiyle kalibre edilip geçerlenecektir. İP4'e ancak geçerlenmiş bir ikizle geçilecek; İP5, İP4'ün ortaya koyduğu kırılma noktalarını iyileştiren politikaları arayacak; İP6'da ise bu politikalar klinik ekiple masa başı tatbikatlarda sınanacaktır. Paketler arasındaki örtüşmeleri bilerek bıraktık: Böylece bir paketteki gecikme projenin tamamını durdurmayacaktır. Form kuralları gereğince literatür taraması, raporlama, yayın ve malzeme alımı iş paketi olarak gösterilmemiştir.
 
 Ekip, ilerlemeyi [YAZAR: ör. aylık] düzenli toplantılarla izleyecek ve her iş paketinin sonunda başarı ölçütlerini birlikte gözden geçirecektir.
 
@@ -36,10 +36,10 @@ Her iş paketinin hedefi, görevleri, görev alacak kişiler ve katkıları, ba�
 - İP5: `tablolar/tablo-ip-05.md`
 - İP6: `tablolar/tablo-ip-06.md`
 
-Projenin en kritik riskleri, veri erişimi ve kamera verisi için gerekli izinler (İP1) ile ekip tarafından geliştirilecek yazılımın süresidir (İP2). Bu riskler için sırasıyla elle yoğunluk ölçümü ve modüler geliştirme B planı olarak öngörülmüştür. Her iki B planı da projenin amacını ve dijital ikizin yapısını değiştirmemektedir.
+Projenin en kritik iki riskini veri erişimi ile kamera verisi için gereken izinler (İP1) ve ekibin geliştireceği yazılımın süresi (İP2) olarak görüyoruz. Bunlar için sırasıyla elle yoğunluk ölçümünü ve modüler geliştirmeyi B planı olarak hazırladık. İki B planı da projenin amacını ya da dijital ikizin yapısını değiştirmez.
 
 ## 3.2. Araştırma Olanakları
 
 Tablo: `tablolar/tablo-arastirma-olanaklari.md`
 
-Projede ticari bir simülasyon yazılımı lisansına gerek yoktur; dijital ikiz, ekipteki endüstri mühendislerinin geliştireceği sistemle kurulacaktır. Kurumda bulunmayan ve proje bütçesinden satın alınacak kalemler EK-2'de gösterilmiştir.
+Projede ticari bir simülasyon yazılımı lisansına ihtiyacımız yoktur; dijital ikizi ekibimizdeki endüstri mühendislerinin geliştireceği sistemle kuracağız. Kurumda bulunmayan ve proje bütçesinden satın alınacak kalemler EK-2'de gösterilmiştir.
