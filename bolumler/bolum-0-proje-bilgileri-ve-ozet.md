@@ -2,9 +2,9 @@
 
 <!-- Kurallar: AGENTS.md. Form: 1001-BF-01 (28/01/2025). Her özet en fazla 600 kelime; özgün değer, yöntem, yönetim ve yaygın etkinin ana hatlarını kapsar. Özette atıf yoktur.
 TASLAK v5 (14.12.2026): yeni kurgu (yalnızca DES; çocuk acil servisi (travma alanı çocuk acilin içinde); dört eksenli stres testi).
-Başlık: proje-detaylari_v2'deki yeni öneri kullanıldı [YAZAR: onay]. Önceki başlık: "Kitlesel Yaralanmalarda Çocuk Acil Servis Kapasitesinin Dijital İkiz ile Modellenmesi ve Kırılma Noktalarının Belirlenmesi (PEDI-TWIN)". -->
+Başlık: yazar kararı 14.12.2026 (Kitlesel Yaralanmada ... (PEDI-TWIN)).
 
-**Proje Başlığı:** Çocuk Acil Servisi Kapasitesinin Kesikli Olay Simülasyonu Tabanlı Dijital İkiz ile Modellenmesi ve Kırılma Noktalarının Belirlenmesi (PEDI-TWIN)
+**Proje Başlığı:** Kitlesel Yaralanmada Çocuk Acil Servis Kapasitesinin Dijital İkiz ile Modellenmesi ve Kırılma Noktalarının Belirlenmesi (PEDI-TWIN)
 
 **Proje Yürütücüsü:** Doç. Dr. Esra Türe
 
@@ -26,7 +26,7 @@ Projenin beklenen çıktıları; Q1/Q2 dergilerde en az iki makale, ulusal ve ul
 
 ## Title
 
-Modelling Paediatric Emergency Department Capacity with a Discrete-Event Simulation-Based Digital Twin and Determining Its Breaking Points (PEDI-TWIN)
+Modelling Paediatric Emergency Department Capacity in Mass Casualty Incidents with a Digital Twin and Determining Its Breaking Points (PEDI-TWIN)
 
 ## Summary
 
