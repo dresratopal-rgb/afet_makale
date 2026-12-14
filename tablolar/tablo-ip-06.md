@@ -1,6 +1,6 @@
 # İş Paketi Tablosu — İP 6
 
-<!-- TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
+<!-- TASLAK v5 (14.12.2026): yeni kurgu; içerik korundu. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
 
 - **İP No:** 6
 - **İP Adı:** Politikaların masa başı tatbikatla klinik değerlendirmesi

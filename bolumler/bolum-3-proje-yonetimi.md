@@ -1,7 +1,7 @@
 # 3. Proje Yönetimi
 
 <!-- Kurallar: AGENTS.md. Form: 1001-BF-01 (28/01/2025).
-TASLAK v4 (10.12.2026): yazar onayıyla ikinci, daha derin hümanizasyon (içerik, atıflar ve sayılar değişmedi). Tablolar ayrı dosyalardadır; birleştirme aşamasında buraya yerleştirilecektir.
+TASLAK v5 (14.12.2026): yeni kurgu (yalnızca DES; İP adları ve aylar proje-detaylari_v2'ye göre).
 Süre 36 ay ve ekip yazarın PEDI-TWIN v3 taslağından alındı [YAZAR: onay]. Yazar kararı (10.12.2026): İP sayısı yeni kurguya göre belirlendi; PAKİ ve Delphi yok. -->
 
 ## 3.1. Yönetim Düzeni: İş-Zaman Çizelgesi ve İş Paketleri
@@ -18,10 +18,10 @@ Tablo: `tablolar/tablo-is-zaman-cizelgesi.md`
 
 | İP | Ad | Aylar | Önem (%) |
 |---|---|---|---|
-| 1 | Olağan dönem verisinin toplanması ve model parametrelerinin belirlenmesi | 1–8 | 20 |
-| 2 | Çocuk acil servisinin dijital ikizinin geliştirilmesi | 6–18 | 25 |
-| 3 | Dijital ikizin doğrulanması, kalibrasyonu ve geçerlenmesi | 16–22 | 15 |
-| 4 | KYO senaryolarında stres testi ve kırılma noktalarının belirlenmesi | 21–28 | 15 |
+| 1 | HBYS verisinin toplanması ve olağan dönem kapasitesinin belirlenmesi | 1–8 | 20 |
+| 2 | Travma alanını da içeren çocuk acil servisi süreçlerinin kesikli olay simülasyonu dijital ikizinin geliştirilmesi | 6–16 | 20 |
+| 3 | Dijital ikizin doğrulanması, kalibrasyonu ve geçerlenmesi | 14–20 | 15 |
+| 4 | Stres testi ve kırılma noktalarının belirlenmesi | 19–28 | 20 |
 | 5 | Kırılma noktalarını iyileştiren politikaların çok amaçlı optimizasyonla belirlenmesi | 25–33 | 20 |
 | 6 | Politikaların masa başı tatbikatla klinik değerlendirmesi | 32–36 | 5 |
 
@@ -36,7 +36,7 @@ Her iş paketinin hedefi, görevleri, görev alacak kişiler ve katkıları, ba�
 - İP5: `tablolar/tablo-ip-05.md`
 - İP6: `tablolar/tablo-ip-06.md`
 
-Projenin en kritik iki riskini veri erişimi ile kamera verisi için gereken izinler (İP1) ve ekibin geliştireceği yazılımın süresi (İP2) olarak görüyoruz. Bunlar için sırasıyla elle yoğunluk ölçümünü ve modüler geliştirmeyi B planı olarak hazırladık. İki B planı da projenin amacını ya da dijital ikizin yapısını değiştirmez.
+Projenin en kritik iki riskini HBYS verisine erişim ve travma hastalarının kayıtlarda güvenilir biçimde ayrılması (İP1) ile ekibin geliştireceği yazılımın süresi (İP2) olarak görüyoruz. Bunlar için sırasıyla zaman-hareket verisi ve kalibrasyonla eksik sürelerin kestirilmesini, tanı kodu ile geliş şikâyetinin birlikte kullanılmasını ve modüler geliştirmeyi B planı olarak hazırladık. İki B planı da projenin amacını ya da dijital ikizin yapısını değiştirmez.
 
 ## 3.2. Araştırma Olanakları
 

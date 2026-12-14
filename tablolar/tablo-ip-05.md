@@ -1,20 +1,20 @@
 # İş Paketi Tablosu — İP 5
 
-<!-- TASLAK v3 (10.12.2026): 2. tur dil düzeltmesi. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
+<!-- TASLAK v5 (14.12.2026): yeni kurgu; içerik korundu, KYO türü yerine stres ekseni. Form 1001-BF-01 (28/01/2025): risk yönetimi İP tablosunun içindedir. Kurallar: AGENTS.md. Kişiler yazarın PEDI-TWIN v3 taslağından alındı; mühendis ve bursiyer adları [YAZAR]. İsimler PBS Proje Personeli listesiyle aynı olmalı. -->
 
 - **İP No:** 5
 - **İP Adı:** Kırılma noktalarını iyileştiren politikaların çok amaçlı optimizasyonla belirlenmesi
-- **İP Hedefi:** İP4'te belirlenen kırılma noktalarını daha yüksek yük düzeylerine taşıyan ve kritik müdahale süresini, bekleme süresini ve personel iş yükünü birlikte iyileştiren kaynak kullanım politikalarını dijital ikiz üzerinde NSGA-II ile belirlemek (H4).
+- **İP Hedefi:** İP4'te belirlenen kırılma noktalarını daha yüksek yük düzeylerine taşıyan ve kritik müdahale süresini, bekleme süresini ve personel kullanımını birlikte iyileştiren kaynak kullanım politikalarını dijital ikiz üzerinde NSGA-II ile belirlemek (H4).
 - **İP Kapsamında Yapılacak İşler/Görevler:**
   - 5.1 Karar değişkenleri, amaç fonksiyonları ve kısıtların klinik ekiple kesinleştirilmesi
   - 5.2 Dijital ikizin NSGA-II ile bütünleştirilmesi ve gerekirse vekil model kurulması
-  - 5.3 Her KYO türü ve şiddet bandı için Pareto cephelerinin elde edilmesi ve çözüm kalitesinin hipervolüm göstergesiyle izlenmesi
+  - 5.3 Seçilen stres senaryoları (S1–S5) için Pareto cephelerinin elde edilmesi ve çözüm kalitesinin hipervolüm göstergesiyle izlenmesi
   - 5.4 Optimize edilen politikaların mevcut uygulamayla eşleştirilmiş karşılaştırması ve kırılma noktalarındaki değişimin ölçülmesi
   - 5.5 Bulguların klinik ekiple paylaşılması için senaryo analiz arayüzünün (senaryo seçimi, darboğaz ve Pareto gösterimi) hazırlanması
 - **İP'yi Gerçekleştirecek Kişi(ler) ve Katkıları:**
   - 5.1: Yürütücü: Doç. Dr. Esra Türe; Prof. Dr. Abdulkadir Gündüz, Doç. Dr. Ahmet Kağan Özkaya (klinik kısıtlar); mühendisler [YAZAR]
   - 5.2–5.5: Yürütücü: Doç. Dr. Esra Türe; mühendisler [YAZAR] (optimizasyon ve arayüz); bursiyerler
-- **Başarı Ölçütü:** Her KYO türü için, mevcut uygulamaya göre kritik müdahale süresinde en az %20 ve bekleme süresinde en az %15 iyileşme sağlayan ve personel iş yükünü artırmayan en az bir Pareto-optimal politikanın bulunması [YAZAR: v3 eşikleri, onay]; senaryo analiz arayüzünün tüm senaryoları gösterebilmesi.
+- **Başarı Ölçütü:** Seçilen her stres senaryosu için, mevcut uygulamaya göre kritik müdahale süresinde en az %20 ve bekleme süresinde en az %15 iyileşme sağlayan ve personel kullanımını artırmayan en az bir Pareto-optimal politikanın bulunması [YAZAR: eşik onayı]; senaryo analiz arayüzünün tüm senaryoları gösterebilmesi.
 - **Ara Çıktılar:** Optimizasyon modeli ve kodu; Pareto çözüm kümeleri; politika karşılaştırma raporu; senaryo analiz arayüzü.
 - **Risk Yönetimi:**
 
